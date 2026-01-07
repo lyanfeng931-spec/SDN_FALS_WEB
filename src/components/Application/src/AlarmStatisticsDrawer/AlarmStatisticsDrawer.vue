@@ -9,7 +9,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { getRelateQuantity } from '@/api/ecamera/ecamera'
 import { getAreaWithAlarm, getInvalidQuantityInfos, getQuantityAlarmCount, getQuantityAlarmInfos, getStationWithAlarm } from '@/api/econf/econf'
 import { TreeNodeStateEnum } from '@/api/sys/system.model'
-import createOrderIcon from '@/assets/icons/创建工单.svg?raw'
 import historyIcon from '@/assets/icons/历史告警.svg?raw'
 import curveIcon from '@/assets/icons/历史曲线.svg?raw'
 import blockIcon from '@/assets/icons/告警屏蔽.svg?raw'
@@ -35,7 +34,6 @@ import QuantityShieldInfosModal from '@/views/powercomweb/datacfg/AMconfig/compo
 import HisCalculatedamountAlarm from '@/views/powercomweb/datacfg/EpolicycfgInstances/components/HisCalculatedamountAlarm.vue'
 import HistoryAlarmVideo from '../HistoryAlarmVideo.vue'
 import { formatName } from './shared'
-import WorkOrderModal from './WorkOrderModal.vue'
 
 const [registerMConfirm, { openModal: openModal1 }] = useModal()
 const [registerQuantityShieldInfosModal, { openModal: openModal2 }] = useModal()
@@ -478,7 +476,6 @@ const menuConfig = reactive<VxeTablePropTypes.MenuConfig>({
         { code: 'GO_STATION', name: '跳转到站点', prefixConfig: getPrefixConfig(goStatIcon), action: (row: RowVO) => jump(row, 'ntStation') },
         { code: 'GO_ROOM', name: '跳转到机房', prefixConfig: getPrefixConfig(goRoomIcon), action: (row: RowVO) => jump(row, 'ntRoom') },
         { code: 'GO_DEVICE', name: '跳转到设备', prefixConfig: getPrefixConfig(goDeviceIcon), action: (row: RowVO) => jump(row, 'ntDevice') },
-        { code: 'CREATE_WORK_ORDER', name: '创建工单', prefixConfig: getPrefixConfig(createOrderIcon), action: (row: RowVO) => createWorkOrder(row) },
       ],
     ],
   },
@@ -519,13 +516,6 @@ const menuConfig = reactive<VxeTablePropTypes.MenuConfig>({
     return activeKey.value !== '4'
   },
 })
-
-const contextRow = ref<RowVO>()
-const [registerWorkOrderModal, { openModal: openWorkOrderModal }] = useModal()
-function createWorkOrder(row: RowVO) {
-  contextRow.value = row
-  openWorkOrderModal()
-}
 
 const clickRow = ref<RowVO>()
 const menuClickEvent: VxeTableEvents.MenuClick<RowVO> = ({ row, menu }) => {
@@ -799,7 +789,6 @@ function updatePageSize(size: number) {
     />
     <AMhistroyCurve :HStationName="modalTitle" :HQuantityid="HisAlarmInfo" @register="registerHistoryCurve" />
     <HistoryAlarmVideo :lsgj-sp-info="hisAlarmVideo" @register="registerHistoryAlarmVideo" />
-    <WorkOrderModal :data="contextRow!" @register="registerWorkOrderModal" />
   </div>
 </template>
 
