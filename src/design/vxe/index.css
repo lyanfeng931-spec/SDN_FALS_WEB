@@ -1,0 +1,55 @@
+html[data-vxe-ui-theme="dark"] {
+  --vxe-ui-table-row-striped-background-color: #00000026;
+  --vxe-ui-layout-background-color: #0000000d;
+  --vxe-ui-table-header-background-color: #00000026;
+  --vxe-ui-table-menu-background-color: #0a264c;
+  --vxe-ui-table-row-current-background-color: #0000007f;
+  --vxe-ui-font-color: #c9d1d9;
+  --vxe-ui-table-menu-item-width: 150px;
+  --vxe-ui-table-resizable-line-color: #303030;
+
+  .vxe-context-menu--option-wrapper,
+  .vxe-table--context-menu-clild-wrapper {
+    border: none;
+  }
+
+  .vxe-context-menu--option-wrapper li.link--active,
+  .vxe-table--context-menu-clild-wrapper li.link--active {
+    background-color: #1d375a;
+    border: none;
+  }
+
+  .vxe-context-menu--option-wrapper li,
+  .vxe-table--context-menu-clild-wrapper li {
+    border: none;
+  }
+
+  .vxe-context-menu--link .vxe-context-menu--link-content {
+    color: #b5bfca;
+  }
+
+  .vxe-table--context-menu-clild-wrapper,
+  .vxe-table--context-menu-wrapper {
+    font-size: 14px;
+    border: none;
+  }
+
+  .vxe-context-menu--link .vxe-context-menu--link-prefix,
+  .vxe-context-menu--link .vxe-context-menu--link-suffix {
+    min-width: unset;
+  }
+
+  .vxe-context-menu--link {
+    line-height: 32px;
+    align-items: center;
+  }
+
+  .vxe-select--panel.ani--enter {
+    background-color: var(--vxe-ui-table-menu-background-color);
+  }
+}
+
+.vxe-menu--prefix-icon svg {
+  width: 20px;
+  height: 20px;
+}

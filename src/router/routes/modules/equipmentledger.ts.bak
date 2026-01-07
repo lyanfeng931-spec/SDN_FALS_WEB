@@ -1,0 +1,55 @@
+import type { AppRouteModule } from '@/router/types'
+import { LAYOUT } from '@/router/constant'
+
+const equipmentledger: AppRouteModule = {
+  path: '/equipmentledger',
+  name: 'Equipmentledger',
+  component: LAYOUT, 
+  redirect: '/equipmentledger/index',
+  meta: {
+    orderNo: 4,
+    icon: '台账（白色）|svg',
+    title: '设备台账',
+    hideMenu: true,
+  },
+  children: [
+    {
+      path: 'site',
+      name: 'site',
+      component: () => import('@/views/powercomweb/equipmentledger/site/index.vue'),
+      meta: {
+        icon: '站点|svg',
+        title: '站点',
+      },
+    },
+    {
+      path: 'powersupply',
+      name: 'powersupply',
+      component: () => import('@/views/powercomweb/equipmentledger/powersupply/index.vue'),
+      meta: {
+        icon: '电源|svg',
+        title: '电源',
+      },
+    },
+    {
+      path: 'accumulator',
+      name: 'accumulator',
+      component: () => import('@/views/powercomweb/equipmentledger/accumulator/index.vue'),
+      meta: {
+        icon: '蓄电池|svg',
+        title: '蓄电池',
+      },
+    },
+    {
+      path: 'nuclearvolume',
+      name: 'nuclearvolume',
+      component: () => import('@/views/powercomweb/equipmentledger/nuclearvolume/index.vue'),
+      meta: {
+        icon: '核容|svg',
+        title: '核容',
+      },
+    },
+  ],
+}
+
+export default equipmentledger

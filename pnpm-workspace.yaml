@@ -1,0 +1,16 @@
+ignoredBuiltDependencies:
+  - '@vaadin/vaadin-usage-statistics'
+  - core-js
+  - cwebp-bin
+  - esbuild
+  - gifsicle
+  - jpegtran-bin
+  - mozjpeg
+  - optipng-bin
+  - pngquant-bin
+  - unrs-resolver
+
+onlyBuiltDependencies:
+  - '@vue-office/docx'
+  - '@vue-office/excel'
+  - vue-demi

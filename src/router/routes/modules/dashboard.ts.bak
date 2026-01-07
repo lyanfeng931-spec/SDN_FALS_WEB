@@ -1,0 +1,19 @@
+import type { AppRouteModule } from '@/router/types'
+import { LAYOUT } from '@/router/constant'
+
+const dashboard: AppRouteModule = {
+  path: '/bigscreen',
+  name: 'Bigscreen',
+  component: LAYOUT,
+  redirect: '/bigscreen/index',
+  meta: {
+    hideMenu: true,
+    hideChildrenInMenu: true,
+    orderNo: 1,
+    icon: 'Alarm|svg',
+    title: '告警统计',
+    hideTab: true,
+  },
+}
+
+export default dashboard

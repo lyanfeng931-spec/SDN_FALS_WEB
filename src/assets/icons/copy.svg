@@ -1,0 +1,6 @@
+<svg viewBox="64 64 896 896" focusable="false" data-icon="copy" width="1em" height="1em" fill="currentColor"
+  aria-hidden="true">
+  <path
+    d="M832 64H296c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h528v616c0 4.4 3.6 8 8 8h56c4.4 0 8-3.6 8-8V96c0-17.7-14.3-32-32-32zM704 192H192c-17.7 0-32 14.3-32 32v530.7c0 8.5 3.4 16.7 9.4 22.6l45.4 45.4c6 6 14.2 9.4 22.7 9.4H704c17.7 0 32-14.3 32-32V224c0-17.7-14.3-32-32-32z">
+  </path>
+</svg>

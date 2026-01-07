@@ -1,0 +1,57 @@
+@import "transition/index.less";
+@import "var/index.less";
+@import "public.less";
+@import "ant/index.less";
+@import "./theme.less";
+@import "./vxe/index.css";
+
+:-webkit-autofill {
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+html {
+  overflow: hidden;
+  text-size-adjust: 100%;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: visible !important;
+  overflow-x: hidden !important;
+
+  &.color-weak {
+    filter: invert(80%);
+  }
+
+  &.gray-mode {
+    filter: grayscale(100%);
+    filter: progid:dximagetransform.microsoft.basicimage(grayscale=1);
+  }
+}
+
+a:focus,
+a:active,
+button,
+div,
+svg,
+span {
+  outline: none !important;
+}
+
+
+.tips-modal {
+  padding-bottom: 0;
+
+  .ant-modal-content {
+    background: #0a264c !important;
+    color: white;
+  }
+}
+
+
+[data-theme="dark"] .context-menu {
+  background-color: #0a264c !important;
+  z-index: 9999;
+}
