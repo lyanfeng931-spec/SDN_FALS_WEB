@@ -3,13 +3,12 @@ import type { UserInfo } from '/#/store'
 import type {
   LoginParams,
   LoginResultModel,
-  UserImage,
 } from '@/api/sys/model/userModel'
 import type { RoleEnum } from '@/enums/roleEnum'
 import type { RouteRecordRaw } from 'vue-router'
 import { defineStore } from 'pinia'
 import { h } from 'vue'
-import { loginApi, LoginImage } from '@/api/sys/user'
+import { loginApi } from '@/api/sys/user'
 import { ErrorHandle } from '@/common/common'
 import { ROLES_KEY, TOKEN_KEY, USER_INFO_KEY } from '@/enums/cacheEnum'
 import { PageEnum } from '@/enums/pageEnum'
@@ -143,30 +142,7 @@ export const useUserStore = defineStore('appUser', {
         // return Promise.reject(error);
       }
     },
-    async loginImage(params) {
-      try {
-        const data = await LoginImage(params) as any
-        const { UpdateToken } = data
-        this.setToken(UpdateToken)
-        if (data.result !== undefined) {
-          if (data.result.UserInfo !== undefined) {
-            localStorage.setItem('UserPass', data.result.UserInfo.UserPass)
-            localStorage.setItem('UserName', data.result.UserInfo.UserName)
-            localStorage.setItem('GroupID', data.result.UserInfo.GroupID)
-            localStorage.setItem('DataSetID', data.result.GroupInfo.DataSetID)
-            this.setLoginName(data.result.UserInfo.UserName)
-          }
-          this.afterLoginAction(true, data)
-          this.setLoginUserInfo(data.result)
-        }
-        return data
-      }
-      catch (error) {
-        ErrorHandle(error)
-        return Promise.reject(error)
-      }
-    },
-    async afterLoginAction(goHome?: boolean, data?): Promise<LoginResultModel | UserImage | null> {
+    async afterLoginAction(goHome?: boolean, data?): Promise<LoginResultModel | null> {
       // : Promise<GetUserInfoModel | null>
       const TreeMenuRouteStore = getTreeMenuRouteStore()
       if (this.getToken) {

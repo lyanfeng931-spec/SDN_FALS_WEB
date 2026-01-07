@@ -3286,65 +3286,6 @@ text {
 .lhx_rolepart2 .ant-card-body .ant-table-body {
   min-height: 800px;
 }
-/* AddphotoModal */
-.lhx_AddphotoModalpart1 {
-  float: left;
-  width: 66% !important;
-  height: 560px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-.lhx_AddphotoModalpart2 {
-  float: left;
-  width: 34% !important;
-  height: 560px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.lhx_AddphotoModalczbtn1 {
-  width: 100px;
-  height: 32px;
-  position: absolute;
-  left: 0;
-}
-.lhx_AddphotoModalczbtn2 {
-  width: 100px;
-  height: 32px;
-  position: absolute;
-  left: 90px;
-}
-.lhx_AddphotoModalczbtn3 {
-  width: 100px;
-  height: 32px;
-  position: absolute;
-  left: 190px;
-}
-.lhx_AddphotoModalczbtn4 {
-  width: 100px;
-  height: 32px;
-  position: absolute;
-  left: 290px;
-}
-.lhx_AddphotoModalczbtn5 {
-  width: 100px;
-  height: 32px;
-  position: absolute;
-  left: 390px;
-}
-.lhx_AddphotoModalbtn {
-  width: 64px;
-  height: 32px;
-}
-.lhx_AddphotoModalpart1 .ant-card-body {
-  padding: 0;
-}
-.lhx_AddphotoModalpart2 .ant-card-body {
-  padding: 0;
-}
-.lhx_AddphotoModalcard .ant-card-body {
-  padding: 0;
-}
 /* AdduserModal */
 .lhx_AdduserModallx {
   width: 12% !important;

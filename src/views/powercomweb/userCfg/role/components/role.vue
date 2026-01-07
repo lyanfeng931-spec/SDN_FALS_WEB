@@ -8,14 +8,12 @@ import Modal5 from './AddroleModal.vue'
 import Modal7 from './DeleteroleModal.vue'
 import PasswordModal from './EditpasswordModle.vue'
 import Modal8 from './FunctionpointModal.vue'
-import ImageFaceModal from './PhotoList.vue'
 import Modal6 from './ReviseroleModal.vue'
 
 export default defineComponent({
-  components: { Icon, Modal5, Modal6, Modal7, Modal8, ImageFaceModal, PasswordModal, BasicModal },
+  components: { Icon, Modal5, Modal6, Modal7, Modal8, PasswordModal, BasicModal },
   setup() {
     let resizeObserver = null as any
-    const [registerImageFaceModal, { openModal: openImageFaceModal }] = useModal()// registerPasswordModal
     const [registerPasswordModal, { openModal: openPasswordModal }] = useModal()// registerBasicModal
     const [registerBasicModal, { openModal: openBasicModal, closeModal }] = useModal()
     const [registerM5, { openModal: openModal5 }] = useModal()
@@ -398,9 +396,6 @@ export default defineComponent({
         class: 'DefaultConfirm',
       })
     }
-    function AddImage() {
-      openImageFaceModal(true)
-    }
     function EditPd() {
       openPasswordModal(true)
     }
@@ -496,8 +491,6 @@ export default defineComponent({
       HandleType,
       HandleFtype,
       RecordData,
-      AddImage,
-      registerImageFaceModal,
       ISAdd,
       ISEdit,
       ISDel,
@@ -549,11 +542,6 @@ export default defineComponent({
                 && CurrentUserInfo[0].UserInfo.GroupID != '0000'
                 && CurrentUserInfo[0].UserInfo.UserName == RecordData.UserName"
             >
-              <a-menu-item @click="AddImage()">
-                <template #icon>
-                  <Icon icon="照片编辑|svg" />
-                </template>照片编辑
-              </a-menu-item>
               <a-menu-item @click="EditPd()">
                 <template #icon>
                   <Icon icon="修改节点|svg" />
@@ -581,12 +569,7 @@ export default defineComponent({
                   <Icon icon="删除节点|svg" />
                 </template>删除用户
               </a-menu-item>
-              <a-menu-item v-if="RecordData.GroupID != '0000'" key="4" @click="AddImage()">
-                <template #icon>
-                  <Icon icon="照片编辑|svg" />
-                </template>照片编辑
-              </a-menu-item>
-              <a-menu-item v-if="RecordData.GroupID != '0000'" key="5" @click="EditPd()">
+              <a-menu-item v-if="RecordData.GroupID != '0000'" key="4" @click="EditPd()">
                 <template #icon>
                   <Icon icon="修改节点|svg" />
                 </template>修改密码
@@ -612,16 +595,6 @@ export default defineComponent({
                 <template #icon>
                   <Icon icon="删除节点|svg" />
                 </template>删除用户
-              </a-menu-item>
-              <a-menu-item key="4" @click="AddImage()">
-                <template #icon>
-                  <Icon icon="照片编辑|svg" />
-                </template>照片编辑
-              </a-menu-item>
-              <a-menu-item key="5" @click="EditPd()">
-                <template #icon>
-                  <Icon icon="修改节点|svg" />
-                </template>修改密码
               </a-menu-item>
             </a-menu>
             <a-menu v-else-if="!RecordData && CurrentUserInfo && CurrentUserInfo[0].UserInfo.GroupID == '0000'">
@@ -665,7 +638,6 @@ export default defineComponent({
   <Modal6 @register="registerM6" />
   <Modal7 @register="registerM7" />
   <Modal8 @register="registerM8" />
-  <ImageFaceModal :RecordData="RecordData" @register="registerImageFaceModal" />
   <PasswordModal :RecordData="RecordData" @register="registerPasswordModal" />
   <BasicModal
     v-bind="$attrs"

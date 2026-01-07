@@ -10,10 +10,9 @@ import { UsersInfoStore } from '@/store/modules/usersManage'
 import { datacfgStore } from '@/views/powercomweb/datacfg/components/datacfg'
 import DelTreeNodeModal from '@/views/powercomweb/datacfg/managecfg/components/DelTreeNodeModal.vue'
 import EditTreeNodeModal from '@/views/powercomweb/datacfg/managecfg/components/EditTreeNodeModal.vue'
-import Modal9 from './AddphotoModal.vue'
 
 export default defineComponent({
-  components: { BasicModal, Modal9, Icon, EditTreeNodeModal, DelTreeNodeModal },
+  components: { BasicModal, Icon, EditTreeNodeModal, DelTreeNodeModal },
   props: ['RecordData'],
   setup(props) {
     const datacfgInstance = datacfgStore()

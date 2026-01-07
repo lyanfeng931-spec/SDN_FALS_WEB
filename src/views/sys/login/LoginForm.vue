@@ -1,29 +1,25 @@
 <script lang="ts" setup>
 import { EyeInvisibleOutlined, EyeOutlined, InfoCircleOutlined, UserOutlined } from '@ant-design/icons-vue'
-import { Button, Checkbox, Col, Divider, Form, Input, Row } from 'ant-design-vue'
+import { Form } from 'ant-design-vue'
 import { computed, reactive, ref, unref } from 'vue'
 import { useDesign } from '@/hooks/web/useDesign'
 import { useI18n } from '@/hooks/web/useI18n'
 import { useMessage } from '@/hooks/web/useMessage'
+import { useSystemStore } from '@/store/modules/system'
 import { getTreeMenuRouteStore } from '@/store/modules/treeMenuRoute'
 import { useUserStore } from '@/store/modules/user'
-import { LoginStateEnum, useFormRules, useFormValid, useLoginState } from './useLogin'
-import { useSystemStore } from '@/store/modules/system'
+import { LoginStateEnum, useFormRules, useLoginState } from './useLogin'
 
 const ISlonging = ref<boolean>(false)
 // const ACol = Col
 // const ARow = Row
 // const FormItem = Form.Item
 // const InputPassword = Input.Password
-const { t } = useI18n()
-const { createErrorModal } = useMessage()
-const { prefixCls } = useDesign('login')
 const userStore = useUserStore()
 
 const { getLoginState } = useLoginState()
 const { getFormRules } = useFormRules()
 
-const formRef = ref()
 const loading = ref(false)
 // const rememberMe = ref(false)
 
@@ -86,7 +82,7 @@ function ChangePasswordInput(type) {
 }
 // 登录之后 由于左侧渲染目录菜单太慢  防止多次点击登录
 const TreeMenuRouteStore = getTreeMenuRouteStore()
-TreeMenuRouteStore.$onAction(({ name, args }) => {
+TreeMenuRouteStore.$onAction(({ name }) => {
   if (name === 'setMengageTreeNodeInfos') {
     setTimeout(() => {
       ISlonging.value = false

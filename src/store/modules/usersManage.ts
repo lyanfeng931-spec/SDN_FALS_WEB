@@ -4,16 +4,11 @@ import { message } from 'ant-design-vue'
 /** 用户管理 */
 import { defineStore } from 'pinia'
 import {
-  addImage,
-  addPhotoByName,
   addUserGroup,
   addUserInfo,
   createNewUser,
-  delAllImage,
-  delPhotoByName,
   delUserByName,
   delUserGroup,
-  delUserImage,
   delUserInfo,
   EditPassword,
   editUserGroup,
@@ -22,9 +17,7 @@ import {
   getAllUserGroup,
   getFunctionTypes,
   getLogInfos,
-  getPhotolistByUserName,
   getUserByName,
-  getUserImage,
   updateUser,
 } from '../../api/sys/userManage/getAlluser'
 
@@ -260,26 +253,6 @@ export const UsersInfoStore = defineStore('user', {
       let result = EditPassword(list)
       return result
     },
-    /** 获取照片列表 GetUserImage */
-    GetUserFace(UserName) {
-      let result = getUserImage(UserName)
-      return result
-    },
-    /** 根据ID删除照片 DelUserImage */
-    DelUserFace(UserName, ID) {
-      let result = delUserImage(UserName, ID)
-      return result
-    },
-    /** 删除所有照片 DelAllImage */
-    DelAllFace(parpm) {
-      let result = delAllImage(parpm)
-      return result
-    },
-    /** 添加照片 AddImage */
-    AddFace(list, UserName) {
-      let result = addImage(list, UserName)
-      return result
-    },
     /** 获取日志信息 getLogInfos */
     GetLogInfo(list) {
       let result = getLogInfos(list)
@@ -329,41 +302,6 @@ export const UsersInfoStore = defineStore('user', {
       catch (error) {
         console.error(error)
         return 'error'
-      }
-    },
-    // 根据用户名添加照片
-    async addPhotoByname(UserName, Userparam) {
-      try {
-        const result = await addPhotoByName(UserName, Userparam)
-        // this.UpLocalUser(UserName,Userparam);
-        return result
-      }
-      catch (error) {
-        console.error(error)
-        return 'error'
-      }
-    },
-    // 根据用户名删除照片
-    async delPhotoByname(UserName, Userparam) {
-      try {
-        const result = await delPhotoByName(UserName, Userparam)
-        // this.UpLocalUser(UserName,Userparam)
-        return result
-      }
-      catch (error) {
-        console.error(error)
-        return 'error'
-      }
-    },
-    // 根据用户名获取照片列表
-    async getPhotolistByname(UserName) {
-      try {
-        const result = await getPhotolistByUserName(UserName)
-        // this.UpLocalUser(UserName,Userparam);
-        return result
-      }
-      catch (error) {
-        console.error(error)
       }
     },
 

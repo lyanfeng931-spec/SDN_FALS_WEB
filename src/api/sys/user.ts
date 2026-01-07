@@ -14,13 +14,6 @@ export function getSMSInfo() {
 export function loginApi(params: LoginParams) {
   return defHttp.post({ url: '/euser/login', params })
 }
-export function LoginImage(params: LoginParams) {
-  return defHttp.post({ url: '/euser/image/recognizeUserImage', params })
-}
-
-export function validateFace(data: UploadFileParams) {
-  return defHttp.uploadFile({ url: '/euser/image/recognizeUserImage' }, data)
-}
 
 export function fetchDataSets() {
   return defHttp.get<Dataset[]>({ url: '/euser/getDataSets' })

@@ -46,27 +46,6 @@ export function EditPassword(data: any) {
   return defHttp.post({ url: '/euser/changePassword', data })
 }
 
-// 获取照片列表 GetUserImages
-export function getUserImage(userName: string) {
-  return defHttp.get({ url: `/euser/image/getUserImages?UserName=${userName}` })
-}
-
-// 根据图片ID删除照片 DelUserImageBYID
-export function delUserImage(userName: string, id: string) {
-  return defHttp.get({ url: `/euser/image/delUserImage?UserName=${userName}&image_id=${id}` })
-}
-
-// 删除所有照片 DelUserImage
-export function delAllImage(data: any) {
-  return defHttp.get({ url: `/euser/image/delUserImage?UserName=${data}` })
-}
-
-// 用户增加照片 AddUserImage
-export function addImage(data: any, userName: string) {
-  // return defHttp.post({ url: `/euser/image/addUserImage?UserName=${userName}`, data })
-  return defHttp.uploadFile({ url: `/euser/image/addUserImage?UserName=${userName}` }, data)
-}
-
 // 获取功能类型信息
 export function getFunctionTypes() {
   return defHttp.get<AllUser>({ url: '/euser/getFunctionTypes' })
@@ -95,19 +74,4 @@ export function getUserByName(userName: string) {
 // 根据用户名删除用户
 export function delUserByName(UserName) {
   return defHttp.delete({ url: `/euser/users/${UserName}` })
-}
-
-// 根据用户名添加照片
-export function addPhotoByName(userName: string, data: any) {
-  return defHttp.post<AllUser>({ url: `/euser/users/image/${userName}`, data })
-}
-
-// 根据用户名删除照片
-export function delPhotoByName(userName: string, data: any) {
-  return defHttp.delete<AllUser>({ url: `/euser/users/image/${userName}`, data })
-}
-
-// 根据用户名获取照片列表
-export function getPhotolistByUserName(userName: string) {
-  return defHttp.get({ url: `/euser/users/image/${userName}` })
 }

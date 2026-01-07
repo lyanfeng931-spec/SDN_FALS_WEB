@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 import { onMounted, ref } from 'vue'
 import LoginForm from './LoginForm.vue'
-import UserImage from './userImage.vue'
 
 defineProps({
   sessionTimeout: {
@@ -33,7 +32,6 @@ onMounted(async () => {
           </div>
           <div class="LoginrightCon">
             <LoginForm />
-            <UserImage />
           </div>
         </div>
       </div>
