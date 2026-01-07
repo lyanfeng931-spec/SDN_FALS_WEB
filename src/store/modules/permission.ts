@@ -184,12 +184,6 @@ export const usePermissionStore = defineStore('permission', {
         //  If you are sure that you do not need to do background dynamic permissions, please comment the entire judgment below
         case PermissionModeEnum.BACK:
         {
-          let IsUseRPA = false as any
-          GetConfig('IsUseRPA').then((configValue) => {
-            IsUseRPA = configValue
-          }).catch((error) => {
-            console.error('Error fetching config:', error)
-          })
           let IsUseEpolicy = false as any
           GetConfig('IsUseEpolicy').then((configValue) => {
             IsUseEpolicy = configValue
@@ -234,11 +228,6 @@ export const usePermissionStore = defineStore('permission', {
             if (routes[i].name === 'Datacfg' && routeAmcList.length > 0) {
               // routes[i].children?.push(routeAmcList[0].children[0])
               routes[i].children?.unshift(routeAmcList[0].children[0]) // 子路由不能用orderNo指定顺序，因此手动插入到第1个位置
-            }
-            if (!IsUseRPA) { // 是否显示Rpa路由以及页面
-              if (routes[i].name === 'Rpacfg') {
-                routes[i].meta.hideMenu = true
-              }
             }
             // 是否显示1策略、2视频页面
             if (!IsUseEpolicy) {

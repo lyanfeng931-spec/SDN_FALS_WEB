@@ -2,7 +2,7 @@
 import type { TableColumnsType } from 'ant-design-vue'
 import type { DescItem } from '@/components/Description/index'
 import { computed, onMounted, ref } from 'vue'
-import { getApplicationInfo, getEcamerafApplicationInfo, getEconfApplicationInfo, getEcuApplicationInfo, getEpolicyfApplicationInfo, getEuserApplicationInfo } from '@/api/sys/ApplicationInfo/ApplicationInfo'
+import { getEcamerafApplicationInfo, getEconfApplicationInfo, getEcuApplicationInfo, getEpolicyfApplicationInfo, getEuserApplicationInfo } from '@/api/sys/ApplicationInfo/ApplicationInfo'
 import { ErrorHandle } from '@/common/common'
 import { SjKey } from '@/components/Application/src/AlarmDistribution'
 import { Icon } from '@/components/Icon'
@@ -101,7 +101,7 @@ const columns1 = ref<TableColumnsType>([
 ])
 const systemStore = useSystemStore()
 
-const { IsUseRPA, IsUseEpolicy, IsUseVideo } = systemStore.serviceConfig
+const { IsUseEpolicy, IsUseVideo } = systemStore.serviceConfig
 const data1 = ref([
   {
     AppName: 'Web',
@@ -162,16 +162,6 @@ const data1 = ref([
     ServerConState: '连接失败',
     show: IsUseEpolicy,
   },
-  {
-    AppName: '自动巡检管理(EAutoPIManager_win)',
-    AppVersion: '获取失败',
-    AppBuildTime: '获取失败',
-    AppInfo: false,
-    Info: [],
-    WsConState: '无',
-    ServerConState: '连接失败',
-    show: IsUseRPA,
-  },
 ])
 
 const tableData = computed(() => data1.value.filter(item => item.show))
@@ -182,7 +172,6 @@ onMounted(async () => {
   GetEcameraApplicationInfo()// 3
   GetEuserApplicationInfo()// 4
   GetEpolicyApplicationInfo()// 5
-  GetApplicationInfo()// 6
 })
 const RecordTable = ref('') as any
 const rightClick = computed(() => (record) => {
@@ -305,27 +294,6 @@ async function GetEpolicyApplicationInfo() {
     data1.value[5].ServerConState = '连接失败'
     data1.value[5].AppVersion = '获取失败'
     data1.value[5].AppBuildTime = '获取失败'
-    ErrorHandle(err)
-  }
-}
-async function GetApplicationInfo() {
-  try {
-    const { result } = await getApplicationInfo()
-    data1.value[6] = {
-      AppName: result.AppName,
-      AppVersion: result.AppVersion,
-      AppBuildTime: `${result.AppBuildData} ${result.AppBuildTime}`,
-      AppInfo: true,
-      Info: result,
-      WsConState: '无',
-      ServerConState: '连接成功',
-      show: IsUseRPA,
-    }
-  }
-  catch (err) {
-    data1.value[6].ServerConState = '连接失败'
-    data1.value[6].AppVersion = '获取失败'
-    data1.value[6].AppBuildTime = '获取失败'
     ErrorHandle(err)
   }
 }

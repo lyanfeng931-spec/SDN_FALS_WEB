@@ -39,15 +39,6 @@ const dashboard: AppRouteModule = {
         title: '策略管理',
       },
     },
-    {
-      path: 'inspectManage',
-      name: 'InspectManage',
-      component: () => import('@/views/powercomweb/datacfg/RPA/index.vue'),
-      meta: {
-        icon: 'inspectManage|svg',
-        title: '巡检管理',
-      },
-    },
   ],
 }
 

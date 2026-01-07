@@ -14,8 +14,6 @@ const defaultConfig = {
   ECONF_socketUrl: '/econf/ws',
   EcameraWebSocketDes: '视频管理ws',
   EcameraWebSocket: '/ecamera/ws',
-  IsUseRPADes: '是否使用自动巡检功能true为使用,false为不使用',
-  IsUseRPA: true,
   IsUseEpolicyDes: '是否使用策略管理功能true为使用,false为不使用',
   IsUseEpolicy: true,
   IsUseVideoDes: '是否使用视频管理功能true为使用,false为不使用',
