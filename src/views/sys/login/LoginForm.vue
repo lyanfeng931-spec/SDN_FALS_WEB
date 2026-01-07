@@ -20,7 +20,7 @@ const { createErrorModal } = useMessage()
 const { prefixCls } = useDesign('login')
 const userStore = useUserStore()
 
-const { setLoginState, getLoginState } = useLoginState()
+const { getLoginState } = useLoginState()
 const { getFormRules } = useFormRules()
 
 const formRef = ref()
@@ -136,12 +136,9 @@ TreeMenuRouteStore.$onAction(({ name, args }) => {
         </template>
       </a-input>
     </div>
-    <div style="width:50% ;height:100%;margin-top:10%;margin-left:30%">
+    <div style="width:50% ;height:100%;margin-top:10%;margin-left:30%;text-align:right;">
       <a-button type="primary" style="background-color: rgb(0, 101, 105); color: #fff;border-radius:5px;" :disabled="ISlonging" @click="handleLogin">
         登录
-      </a-button>
-      <a-button type="primary" style="background-color: #1677ff; color: #fff;margin-left:20%;border-radius:5px;" :disabled="ISlonging" @click="setLoginState(LoginStateEnum.FACEIMAGE)">
-        人脸识别
       </a-button>
     </div>
   </Form>
