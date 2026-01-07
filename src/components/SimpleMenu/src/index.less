@@ -1,0 +1,124 @@
+@simple-prefix-cls: ~'@{namespace}-simple-menu';
+@prefix-cls: ~'@{namespace}-menu';
+
+.@{prefix-cls} {
+  [data-theme="dark"] &-dark&-vertical .@{simple-prefix-cls}__parent {//父层节点
+    background-color: @sider-dark-bg-color;
+    color: #fff !important;
+    > .@{prefix-cls}-submenu-title {
+      background-color: @sider-dark-bg-color;
+      color: #fff;
+      height:42px;
+      // padding-top: 9px;
+      box-shadow: 0 2px 2px 2px rgba(0, 0, 0, 0.2);
+      border-radius:8px;
+      .vben-svg-icon {
+        width: 25px !important;
+        height: 25px !important;
+        margin-top: -20%;
+      }
+    }
+    > .@{prefix-cls}-submenu-title:hover{
+      //box-shadow: 0 2px 2px 2px rgba(0, 0, 0, 0.2);
+      // background-color: #40aeff !important;
+      // color: #000 !important;
+      background-color: #40afff77 !important;
+      color: #fff !important;
+    }
+  }
+  
+
+  [data-theme="dark"] &-dark&-vertical .@{simple-prefix-cls}__children,
+  &-dark&-popup .@{simple-prefix-cls}__children {
+    background-color: @sider-dark-lighten-bg-color;
+    > .@{prefix-cls}-submenu-title {
+      background-color: @sider-dark-lighten-bg-color;
+      color: #fff;
+      height:42px;
+      // padding-top: 9px;
+      border-radius:8px;
+      box-shadow: 0 2px 2px 2px rgba(0, 0, 0, 0.2);
+      .vben-svg-icon {
+        width: 25px !important;
+        height: 25px !important;
+        flex: none;
+      }
+    }
+    > .@{prefix-cls}-submenu-title:hover{
+      //box-shadow: 0 2px 2px 2px rgba(0, 0, 0, 0.2);
+      // background-color: #40aeff !important;
+      // color: #000 !important;
+      background-color: #40afff77 !important;
+      color: #fff !important;
+    }
+  }
+
+  .collapse-title {
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.@{simple-prefix-cls} {
+  &-sub-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: all 0.3s;
+    margin-left: 8px;
+    //color: white;
+  }
+
+  &-tag {
+    position: absolute;
+    top: calc(50% - 8px);
+    right: 30px;
+    display: inline-block;
+    padding: 2px 3px;
+    margin-right: 4px;
+    font-size: 10px;
+    line-height: 14px;
+    color: #fff;
+    border-radius: 2px;
+
+    &--collapse {
+      top: 6px !important;
+      right: 2px;
+    }
+
+    &--dot {
+      top: calc(50% - 2px);
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    &--primary {
+      background-color: @primary-color;
+    }
+
+    &--error {
+      background-color: @error-color;
+    }
+
+    &--success {
+      background-color: @success-color;
+    }
+
+    &--warn {
+      background-color: @warning-color;
+    }
+  }
+}
+.Customli{//有子节点的菜单
+  // height: 40px;
+  background-color: #0a264c !important;
+  //margin-top: 2px;
+  border-radius:5px;
+  //box-shadow: 0 2px 2px 2px rgba(0, 0, 0, 0.2);
+}
+
+

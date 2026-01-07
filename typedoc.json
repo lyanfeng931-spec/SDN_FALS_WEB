@@ -1,0 +1,10 @@
+{
+  "entryPoints": ["src/components", "src/hooks", "src/utils", "src/api"],
+  "out": "docs/api",
+  "plugin": ["typedoc-plugin-markdown"],
+  "hideGenerator": true,
+  "readme": "none",
+  "name": "API 文档",
+  "skipErrorChecking": true,
+  "entryFileName": "index.md"
+}

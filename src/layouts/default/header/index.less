@@ -1,0 +1,266 @@
+@header-trigger-prefix-cls: ~'@{namespace}-layout-header-trigger';
+@header-prefix-cls: ~'@{namespace}-layout-header';
+@breadcrumb-prefix-cls: ~'@{namespace}-layout-breadcrumb';
+@logo-prefix-cls: ~'@{namespace}-app-logo';
+
+.@{header-prefix-cls} {
+  display: flex;
+  height: @header-height;
+  padding: 0;
+  margin-left: -1px;
+  line-height: @header-height;
+  color: @white;
+  background-color: @white;
+  align-items: center;
+  justify-content: space-between;
+
+  &--mobile {
+    .@{breadcrumb-prefix-cls},
+    .error-action,
+    .notify-item,
+    .fullscreen-item {
+      display: none;
+    }
+
+    .@{logo-prefix-cls} {
+      min-width: unset;
+      padding-right: 0;
+
+      &__title {
+        display: none;
+      }
+    }
+    .@{header-trigger-prefix-cls} {
+      padding: 0 4px 0 8px !important;
+    }
+    .@{header-prefix-cls}-action {
+      padding-right: 4px;
+    }
+  }
+
+  &--fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: @layout-header-fixed-z-index;
+    width: 100%;
+  }
+
+  &-logo {
+    height: @header-height;
+    min-width: 192px;
+    padding: 0 10px;
+    font-size: 14px;
+
+    img {
+      width: @logo-width;
+      height: @logo-width;
+      margin-right: 2px;
+    }
+  }
+
+  &-left {
+    display: flex;
+    height: 100%;
+    align-items: center;
+
+    .@{header-trigger-prefix-cls} {
+      display: flex;
+      height: 100%;
+      padding: 1px 10px 0;
+      cursor: pointer;
+      align-items: center;
+
+      .anticon {
+        font-size: 16px;
+      }
+
+      &.light {
+        &:hover {
+          background-color: @header-light-bg-hover-color;
+        }
+
+        svg {
+          fill: #000;
+        }
+      }
+
+      &.dark {
+        &:hover {
+          background-color: @header-dark-bg-hover-color;
+        }
+      }
+    }
+    .vben-layout-breadcrumb  .breadcrumb-link {
+      color: #fff;
+      /* 设置文字颜色为白色 */
+      /* 其他可能需要的样式，如 text-decoration: none; 来移除下划线 */
+    }
+  
+    .vben-layout-breadcrumb  .ant-breadcrumb-separator {
+      display: none;
+    }
+
+  .vben-layout-breadcrumb  .ant-breadcrumb-link::before {
+      content: ">>";
+      color: #40aeff;
+      display: inline-block;
+      font-size: 12px;
+      margin: 0 6px;
+      transform: translateY(-10%);
+      /* 向上移动自身高度的一半，实现垂直居中 */
+    }
+
+    .vben-layout-breadcrumb  .ant-dropdown-menu {
+      background-color: #0a264c;
+      color: #fff;
+    }
+
+    .vben-layout-breadcrumb  {
+        /* 可能需要添加定位上下文，以便伪元素可以正确地绝对定位 */
+        position: relative;
+        /* 其他breadcrumb样式 */
+    }
+
+    .vben-layout-breadcrumb  .a-breadcrumb-item {
+        /* 可能需要添加一些样式来确保伪元素有足够的空间 */
+        position: relative;
+        /* 为伪元素提供定位上下文 */
+        display: inline-block;
+        /* 确保每个item都是块级元素或行内块级元素 */
+        /* 其他breadcrumb-item样式 */
+    }
+
+    .vben-layout-breadcrumb .breadText {
+        color: #fff;
+        position: relative;
+        /* 为伪元素提供定位上下文 */
+        display: inline-block;
+        /* 确保伪元素可以相对于这个元素定位 */
+        /* 其他文本样式 */
+        font-size: 12px;
+    }
+    
+    .vben-layout-breadcrumb .breadText::before {
+        content: '';
+        height: 3px;
+        background: #40aeff;
+        display: block;
+        /* 使用块级元素而不是inline-block，因为我们想要它占据整行宽度 */
+        position: absolute;
+        bottom: 0;
+        /* 伪元素定位在文本下方 */
+        left: 0;
+        /* 伪元素从左侧开始 */
+        width: 0;
+        transition: width 0.36s;
+    }
+    
+    .vben-layout-breadcrumb .breadText:hover::before {
+        /* 伪元素宽度设置为父级元素的宽度，但这里我们可能需要用其他方法，因为伪元素不知道父级宽度 */
+        width: 100%;
+        /* 这可能只适用于文本本身的宽度，而不是整个breadcrumb-item的宽度 */
+    }
+  }
+
+  &-menu {
+    height: 100%;
+    min-width: 0;
+    flex: 1;
+    align-items: center;
+  }
+ //下面先不要修改
+  &-action {
+    display: flex;
+    min-width: 180px;
+    // padding-right: 12px;
+    align-items: center;
+
+    &__item {
+      display: flex !important;
+      height: @header-height;
+      padding: 0 2px;
+      font-size: 1.2em;
+      cursor: pointer;
+      align-items: center;
+
+      .ant-badge {
+        height: @header-height;
+        line-height: @header-height;
+      }
+
+      .ant-badge-dot {
+        top: 10px;
+        right: 2px;
+      }
+    }
+
+    span[role='img'] {
+      padding: 0 8px;
+    }
+  }
+
+  &--light {
+    background-color: @white !important;
+    border-bottom: 1px solid @header-light-bottom-border-color;
+    border-left: 1px solid @header-light-bottom-border-color;
+
+    .@{header-prefix-cls}-logo {
+      color: @text-color-base;
+
+      &:hover {
+        background-color: @header-light-bg-hover-color;
+      }
+    }
+
+    .@{header-prefix-cls}-action {
+      &__item {
+        color: @text-color-base;
+
+        .app-iconify {
+          padding: 0 10px;
+          font-size: 16px !important;
+        }
+
+        &:hover {
+          background-color: @header-light-bg-hover-color;
+        }
+      }
+
+      &-icon,
+      span[role='img'] {
+        color: @text-color-base;
+      }
+    }
+  }
+
+  &--dark {
+    background-color: @header-dark-bg-color !important;
+    // border-bottom: 1px solid @border-color-base;
+    border-left: 1px solid @border-color-base;
+    .@{header-prefix-cls}-logo {
+      &:hover {
+        background-color: @header-dark-bg-hover-color;
+      }
+    }
+
+    .@{header-prefix-cls}-action {
+      &__item {
+        .app-iconify {
+          padding: 0 10px;
+          font-size: 16px !important;
+        }
+
+        .ant-badge {
+          span {
+            color: @white;
+          }
+        }
+
+        &:hover {
+          background-color: @header-dark-bg-hover-color;
+        }
+      }
+    }
+  }
+}

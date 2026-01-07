@@ -1,0 +1,17 @@
+import { SjKey } from '@/components/Application/src/AlarmDistribution'
+import { useSystemStore } from '@/store/modules/system'
+import { completeWebSocketUrl } from '.'
+import { createWebSocket } from './createWebSocket'
+
+let wsInstance: ReturnType<typeof createWebSocket> | null = null
+
+export function useCollectionWebSocket() {
+  if (!wsInstance) {
+    const systemStore = useSystemStore()
+    const url = completeWebSocketUrl(systemStore.serviceConfig.AMsocketUrl)
+    const SjKeysl = SjKey()
+    wsInstance = createWebSocket(url, () => SjKeysl.setAMSCONSTATE('连接成功'), () => SjKeysl.setAMSCONSTATE('连接断开'))
+  }
+
+  return wsInstance
+}
