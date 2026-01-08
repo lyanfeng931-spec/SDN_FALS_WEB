@@ -292,7 +292,6 @@ const CURunStateMap = {
   COLLECT_UNIT_NOT_CONNECTED: '采集单元未连接',
 };
 const ISGoNewPage = ref(false)
-let VideoQID = ref<string[]>([])
 const isTHres = ref(false)
 const menulist = ref();
 const IsGjQr = ref(false); //是否可以告警确认
@@ -1176,14 +1175,6 @@ const columns3 = ref<TableColumnsType>([
     resizable: true,
   },
   {
-    title: '告警视频',
-    dataIndex: 'ISVideo',
-    width: 80,
-    ellipsis: true,
-    align: 'center',
-    resizable: true,
-  },
-  {
     title: '获取时间',
     dataIndex: 'QuantityValueTime',
     width: 160,
@@ -1863,7 +1854,6 @@ function transformQuantityData(quantityData) {
       Alert1Show: item.Alert1Show,
       QuantityAlarmUUID: item.QuantityAlarmUUID,
       // ISRelate:(Record_DeviceYQID.length > 0)?Record_DeviceYQID.includes(item.QuantityID)?"是":"否":"否",
-      // ISVideo:(VideoQID.includes(item.QuantityID)?'有':'无')//VideoQID
     });
     quantityIDs.push(item.QuantityID);
   }
@@ -2278,7 +2268,6 @@ function Realdatainfo(tab) {//data3.value
       filterData[i].QuantityAlarmAckTime = DelMilliseconds(res?.result[i].QuantityAlarmAckTime);
       filterData[i].QuantityAlarmAckInfo = res?.result[i].QuantityAlarmAckInfo;
       filterData[i].ISRelate = (Record_DeviceYQID.length > 0) ? Record_DeviceYQID.includes(filterData[i].QuantityID) ? "是" : "否" : "否",
-      filterData[i].ISVideo = (VideoQID.value.includes(filterData[i].QuantityID) ? '有' : '无')//VideoQID
       filterData[i].QuantityDescMap = getDescribeMap(filterData[i].QuantityDescription)
       filterData[i].QuantityValueString = res.result[i].QuantityValueString
       filterData[i].OriginQuantityValue = res.result[i].QuantityValue

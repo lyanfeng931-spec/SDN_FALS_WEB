@@ -240,7 +240,7 @@ export default defineComponent({
     }
     function HandleData(newdata) {
       options.value = []
-      const { QuantityID, QuantityName, DeviceID, DeviceName, CUID, CUName, ISVideo } = newdata
+      const { QuantityID, QuantityName, DeviceID, DeviceName, CUID, CUName } = newdata
       RECHAlarmInfo = newdata
       valueobject.value = QuantityID
       titlesz.value = `${QuantityName}-----历史告警查询`

@@ -67,8 +67,6 @@ export default defineComponent({
       CLEAR: '正常',
     }
     const amcfgStore = AmcfgStore()
-    let VideoQID = [] as any
-    const ISVideoClick = ref(false)
     const [registerHisAlarmInfo, { openModal: openHisAlarmInfo }] = useModal()
     const pagination = ref({
       current: 1,
@@ -862,16 +860,9 @@ export default defineComponent({
     function HandleData(newdata) {
       console.log('传递给窗口的数据', newdata)
       options.value = []
-      const { QuantityID, QuantityName, DeviceID, DeviceName, CUID, CUName, ISVideo } = newdata
+      const { QuantityID, QuantityName, DeviceID, DeviceName, CUID, CUName } = newdata
       RECHAlarmInfo = newdata
       if (QuantityID) { // 量层
-        // CountVideoQID()
-        if (ISVideo == '无') {
-          ISVideoClick.value = true
-        }
-        else {
-          ISVideoClick.value = false
-        }
         valueobject.value = QuantityID
         titlesz.value = `${QuantityName}-----历史告警查询`
         options.value.push({
@@ -1099,7 +1090,6 @@ export default defineComponent({
       handleChange2,
       registerHisAlarmInfo,
       Record_data,
-      ISVideoClick,
       GetHisdate,
       GetHisdateSerch,
       DateKey,

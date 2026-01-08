@@ -61,7 +61,6 @@ export default defineComponent({
       }
     }
     let PageTimer = null as any
-    let VideoQID = [] as any
     const route = useRoute()
     const epolicyStore = EpolicyStore()
     let timer = null as any
@@ -658,7 +657,6 @@ export default defineComponent({
               Alert0Show: QuantityInfosFormIDs[j].Alert0Show || '正常',
               Alert1Show: QuantityInfosFormIDs[j].Alert1Show || '告警',
               QuantityValueTime: DelMilliseconds(RealDataInfo[i].QuantityValueTime),
-              ISVideo: VideoQID.includes(RealDataInfo[i].QuantityID) ? '有' : '无',
               QuantityAlarmAckFlag: RealDataInfo[i].QuantityAlarmAckFlag == true ? '是' : '否',
               QuantityAlarmUUID: QuantityInfosFormIDs[j].QuantityAlarmUUID,
               QuantityAlarmTime: DelMilliseconds(QuantityInfosFormIDs[j].QuantityAlarmTime),
@@ -765,7 +763,6 @@ export default defineComponent({
               QuantityDescription: QuantityInfosFormIDs[j].QuantityDescription,
               QuantityAlarmEnable: QuantityAlarmEnableMap[QuantityInfosFormIDs[j].QuantityAlarmEnable],
               QuantityType: QuantityInfosFormIDs[j].QuantityType,
-              ISVideo: VideoQID.includes(epolicyRealDataInfo[i].QuantityID) ? '有' : '无',
               QuantityAlarmAckFlag: epolicyRealDataInfo[i].QuantityAlarmAckFlag == true ? '是' : '否',
               QuantityValueTime: DelMilliseconds(epolicyRealDataInfo[i].QuantityValueTime),
               QuantityAlarmUUID: QuantityInfosFormIDs[j].QuantityAlarmUUID,

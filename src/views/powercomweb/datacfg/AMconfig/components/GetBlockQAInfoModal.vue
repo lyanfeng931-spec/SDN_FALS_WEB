@@ -180,7 +180,6 @@
           sortDirections: ["descend", "ascend","descend"],
         },
       ]);
-      let VideoQID = [] as any;
       let Record_DeviceYQID = [] as any;
       const data1 = ref([]) as any;
       function handleShow(visible: boolean) {
@@ -290,7 +289,6 @@
       let Record_data1 = [] as any;
       async function FillTable(quantityData){
           await CreatColorMap()
-          await CountVideoQID()
           const QuantityTypeMap = {
           DO: '遥控',
           AO: '遥调',
@@ -405,7 +403,6 @@
                 Record_data1[j].QuantityAlarmAckTime =  DelMilliseconds(res?.result[i].QuantityAlarmAckTime);
                 Record_data1[j].QuantityAlarmAckInfo =  res?.result[i].QuantityAlarmAckInfo;
                 //Record_data1[j].ISRelate = (Record_DeviceYQID.length > 0)?Record_DeviceYQID.includes(Record_data1[j].QuantityID)?"是":"否":"否",
-                Record_data1[j].ISVideo = (VideoQID.includes(Record_data1[j].QuantityID)?'有':'无')//VideoQID
               }
             }
            if(i === res?.result.length - 1){
