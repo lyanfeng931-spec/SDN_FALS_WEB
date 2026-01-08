@@ -12,8 +12,6 @@
   import { router } from '@/router';
   import { SearchOutlined } from '@ant-design/icons-vue';
   import { usePermissionStore } from '@/store/modules/permission';
-  import { EpolicyStore } from '@/store/modules/EpolicycfgStore';
-import { getInstancesInfos, getTemplateInfos } from '@/api/sys/Epolicycfg/Epolicycfg';
   export default defineComponent({
     components: { BasicModal,SearchOutlined },
     setup(props,context) {
@@ -52,48 +50,9 @@ import { getInstancesInfos, getTemplateInfos } from '@/api/sys/Epolicycfg/Epolic
           UpdateMenuListByCuname()
         }
       });
-      const epolicyStore = EpolicyStore();
-      // epolicyStore.$onAction(({ name, args }) => {
-      //   if (name == 'SetInstancesInfos' && args.length == 1) {
-      //     setTimeout(() => {
-      //      let InsInfo = epolicyStore.GetInstancesInfos;
-      //      const templates = epolicyStore.GetTemInfos
-      //      let Record_nstancesInfos = JSON.parse(JSON.stringify(epolicyStore.GetInstancesInfos))
-      //      templates.forEach(item => {
-      //         let nstancesInfos = Record_nstancesInfos.filter(
-      //           item => item.TemplateID == item.TemplateID,
-      //         )
-      //         let Temchildren = [] as any
-      //         for (let j = 0; j < nstancesInfos.length; j++) {
-      //           Temchildren.push({
-      //             // title: "实例_" + nstancesInfos[j].InstancesID,
-      //             title: nstancesInfos[j].InstancesName,
-      //             key: nstancesInfos[j].InstancesID,
-      //             type: 'Ins',
-      //             ID: nstancesInfos[j].InstancesID,
-      //             InstancesType: nstancesInfos[j].InstancesType,
-      //           })
-      //         }
-      //         EpolicyTreeData.value[0].children.push({
-      //           // title: "模板_" + item.TemplateID, TemplateName
-      //           title: item.TemplateName,
-      //           key: `temp-${item.TemplateID}`,
-      //           type: 'temp',
-      //           ID: item.TemplateID,
-      //           children: Temchildren,
-      //           TemplateType: item.TemplateType,
-      //         })
-      //       })
-      //     }, 10);
-      //   }
-      // });
       const ISelect = ref(true)//true显示采集管理量列表 false显示策略管理量列表
       const loading = ref(true);
       const [register, { setModalProps, closeModal }] = useModalInner();
-      //策略管理数据定义
-      const EpolicyTreeData = ref([{ title: '策略管理树', key: 'rootEpolicy', children: [] }]) as any; //采集数信息
-      const EpolicyexpandedKeys = ref(['rootEpolicy'])
-      const EpolicyselectedKeys = ref([]) as any;
       const dataRelationalQFilter = ref('') as any;
       const dataRelationalQFilter1 = ref('') as any;
       const dataRelationalQFilter2 = ref('') as any;
@@ -509,12 +468,7 @@ import { getInstancesInfos, getTemplateInfos } from '@/api/sys/Epolicycfg/Epolic
         expandedKeys.value = ['root',RecordAlldataRelationalQ.value[0].CUID,RecordAlldataRelationalQ.value[0].DeviceID]
         //selectedKeysAMT.value = [RecordAlldataRelationalQ.value[0].DeviceID];
         
-        let FilterRelationalQ = RecordAlldataRelationalQ.value.filter((item)=>!item.QuantityID.includes('EPOLICY_'))
-        selectedKeysAMT.value = [...new Set(FilterRelationalQ.map((item)=>item.DeviceID))]
-        let FilterRelationalEPOLICYQ = RecordAlldataRelationalQ.value.filter((item)=>item.QuantityID.includes('EPOLICY_'))
-        if(FilterRelationalEPOLICYQ.length > 0){
-          EpolicyselectedKeys.value = [...new Set(FilterRelationalEPOLICYQ.map((item)=>item.DeviceID.split('@')[1]))]
-        }
+        selectedKeysAMT.value = [...new Set(RecordAlldataRelationalQ.value.map((item)=>item.DeviceID))]
         ISelect.value = true
         IScancle = false
         Record_Node = RecordAlldataRelationalQ.value[0]

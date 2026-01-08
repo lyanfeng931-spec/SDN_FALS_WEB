@@ -471,11 +471,7 @@ export default defineComponent({
           }else{
             menuHline.value = true;
           }
-          if(record.NodesID.indexOf('EPOLICY') !== -1){
-            IShowMenu.value = false
-          }else{
-            IShowMenu.value = true
-          }
+          IShowMenu.value = true
           if(RecordQ_Data.value.QuantityTypeString == '遥控'){
             YTYKInfo.value = RecordQ_Data.value
             YKYType.value = 'YK'
@@ -641,7 +637,7 @@ export default defineComponent({
       
     }
 
-    const showSetQuantityComputeMethod = computed(() => !RecordQ_Data.value.QuantityID.startsWith('EPOLICY_'))
+    const showSetQuantityComputeMethod = computed(() => true)
 
     return {
       showSetQuantityComputeMethod,

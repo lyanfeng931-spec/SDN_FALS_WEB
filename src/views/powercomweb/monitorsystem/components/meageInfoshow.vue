@@ -12,7 +12,6 @@ import { getTreeMenuRouteStore } from '@/store/modules/treeMenuRoute'
 import { AmcfgStore } from '@/store/modules/amconfigStore'
 import { SjKey } from '@/components/Application/src/AlarmDistribution'
 import Env from './Env.vue'
-import { EpolicyStore } from '@/store/modules/EpolicycfgStore'
 import ATS from '@/views/powercomweb/monitorsystem/MonitoringComponents/ATS/Ats.vue'
 import { ErrorHandle, DelMilliseconds } from '@/common/common'
 import { cloneDeep } from 'es-toolkit'
@@ -62,7 +61,6 @@ export default defineComponent({
     }
     let PageTimer = null as any
     const route = useRoute()
-    const epolicyStore = EpolicyStore()
     let timer = null as any
     const router = useRouter()
     const amcfgStore = AmcfgStore()
@@ -495,31 +493,11 @@ export default defineComponent({
     async function getQuantityInfosFormIDs(list, RealDataInfo, QuantityInfosFormIDs, signal) {
       RecordListData = []
       let amcfgResult = []
-      const EplicyIDs = list.QuantityIDs.filter((item) => item.indexOf('EPOLICY') != -1)
-      const Qlist = list.QuantityIDs.filter((item) => item.indexOf('EPOLICY') == -1)
       try {
-        // 使用Promise.all等待两个异步操作完成
-        const results = await Promise.all([
-          Qlist.length > 0
-            ? amcfgStore.GetQuantityInfosFormIDs({ QuantityIDs: Qlist }, { signal })
-            : Promise.resolve(null),
-          EplicyIDs.length > 0
-            ? epolicyStore.GetQuantityInfosFormIDs({ QuantityIDs: EplicyIDs }, { signal })
-            : Promise.resolve(null),
-        ])
-        // 第一个异步操作结果
-        amcfgResult = results[0] !== null ? results[0]?.result : []
-        // 如果存在第二个异步操作，合并结果
-        if (results[1]) {
-          const epolicyResult = results[1] !== null ? results[1].result : []
-          QuantityInfosFormIDs = [...amcfgResult, ...epolicyResult]
-        } else {
-          QuantityInfosFormIDs = amcfgResult
-        }
-        // RealDataInfo 采集管理和策略管理总的实时数据 下面分开处理 详细信息
-        const epolicyRealDataInfo = RealDataInfo.filter((item) => item.QuantityID.indexOf('EPOLICY') != -1) // 策略量实时数据
+        const result = await amcfgStore.GetQuantityInfosFormIDs({ QuantityIDs: list.QuantityIDs }, { signal })
+        amcfgResult = result !== null ? result.result : []
+        QuantityInfosFormIDs = amcfgResult
         await HandlAmfData(RealDataInfo, QuantityInfosFormIDs)
-        await HandleEpoData(epolicyRealDataInfo, QuantityInfosFormIDs)
         setTimeout(() => {
           CurrentDataInfo.value = RecordListData
           SjKeysl.createlistdata(RecordListData)
@@ -556,8 +534,7 @@ export default defineComponent({
       for (let j = 0; j < QuantityInfosFormIDs.length; j++) {
         for (let i = 0; i < RealDataInfo.length; i++) {
           if (
-            RealDataInfo[i].QuantityID == QuantityInfosFormIDs[j].QuantityID &&
-            QuantityInfosFormIDs[j].QuantityID.indexOf('EPOLICY') === -1
+            RealDataInfo[i].QuantityID == QuantityInfosFormIDs[j].QuantityID
           ) {
             //160
             let Qvalue = ''
@@ -668,107 +645,6 @@ export default defineComponent({
         }
       }
       //}
-    }
-    function HandleEpoData(epolicyRealDataInfo, QuantityInfosFormIDs) {
-      //策略管理量处理
-      TableKey = RecordListData.length
-      //for(let i = 0; i < epolicyRealDataInfo.length; i++){
-      for (let j = 0; j < QuantityInfosFormIDs.length; j++) {
-        for (let i = 0; i < epolicyRealDataInfo.length; i++) {
-          if (
-            epolicyRealDataInfo[i].QuantityID == QuantityInfosFormIDs[j].QuantityID &&
-            QuantityInfosFormIDs[j].QuantityID.indexOf('EPOLICY') !== -1
-          ) {
-            let Qvalue = ''
-            if (
-              QuantityInfosFormIDs[j].QuantityTypeString == '遥测' ||
-              QuantityInfosFormIDs[j].QuantityTypeString == '遥调'
-            ) {
-              Qvalue = epolicyRealDataInfo[i].QuantityValue
-            } else {
-              Qvalue = epolicyRealDataInfo[i].QuantityValueString
-            }
-            let Block = ''
-            if (QuantityAlarmEnableMap[QuantityInfosFormIDs[j].QuantityAlarmEnable] == '是') {
-              Block = '♦'
-            } else {
-              Block = ''
-            }
-            TableKey = TableKey + 1
-            let nodestate = '无效'
-            let QuantityStateString = '无效'
-            if (epolicyRealDataInfo[i].QuantityValid) {
-              if (QuantityAlarmEnableMap[QuantityInfosFormIDs[j].QuantityAlarmEnable] == '是') {
-                nodestate = '屏蔽'
-                QuantityStateString =
-                  epolicyRealDataInfo[i].QuantityAlarmAckFlag == true
-                    ? epolicyRealDataInfo[i].QuantityStateString + '/已确认'
-                    : epolicyRealDataInfo[i].QuantityStateString
-              } else {
-                nodestate =
-                  epolicyRealDataInfo[i].QuantityAlarmAckFlag == true
-                    ? epolicyRealDataInfo[i].QuantityStateString + '/已确认'
-                    : epolicyRealDataInfo[i].QuantityStateString
-                QuantityStateString =
-                  epolicyRealDataInfo[i].QuantityAlarmAckFlag == true
-                    ? epolicyRealDataInfo[i].QuantityStateString + '/已确认'
-                    : epolicyRealDataInfo[i].QuantityStateString
-              }
-            } else {
-              nodestate = '无效'
-              QuantityStateString = '无效'
-            }
-            RecordListData.push({
-              key: TableKey,
-              NodeState: nodestate,
-              QuantityStateString: QuantityStateString,
-              NodesID: epolicyRealDataInfo[i].QuantityID,
-              NodesName:
-                epolicyRealDataInfo[i].QuantityName == ''
-                  ? QuantityInfosFormIDs[j].QuantityName
-                  : epolicyRealDataInfo[i].QuantityName,
-              CLNodesName: Block + QuantityInfosFormIDs[j].QuantityName,
-              Block: Block,
-              NodesValue: epolicyRealDataInfo[i].QuantityValid == true ? Qvalue : '无效',
-              NodeType: QuantityInfosFormIDs[j].QuantityTypeString,
-              CUID: QuantityInfosFormIDs[j].CUID,
-              DeviceID: QuantityInfosFormIDs[j].DeviceID,
-              QuantityName: QuantityInfosFormIDs[j].QuantityName, //QuantityInfosFormIDs[j].QuantityName,//(epolicyRealDataInfo[i].QuantityName == "")?QuantityInfosFormIDs[j].QuantityName:epolicyRealDataInfo[i].QuantityName,
-              QuantityValue: epolicyRealDataInfo[i].QuantityValid == true ? Qvalue : '无效',
-              QuantityUnit: QuantityInfosFormIDs[j].QuantityUnit, //epolicyRealDataInfo[i].QuantityUnit,
-              QuantityID: epolicyRealDataInfo[i].QuantityID,
-              QuantityValid: epolicyRealDataInfo[i].QuantityValid,
-              QuantityTypeString: QuantityInfosFormIDs[j].QuantityTypeString,
-              QuantityLocationDescription: QuantityInfosFormIDs[j].QuantityLocationDescription,
-              UpValue: QuantityInfosFormIDs[j].UpValue,
-              UpReconverValue: QuantityInfosFormIDs[j].UpReconverValue,
-              UpAlarmLevel: QuantityInfosFormIDs[j].UpAlarmLevel,
-              Up2Value: QuantityInfosFormIDs[j].Up2Value,
-              Up2ReconverValue: QuantityInfosFormIDs[j].Up2ReconverValue,
-              Up2AlarmLevel: QuantityInfosFormIDs[j].Up2AlarmLevel,
-              LowValue: QuantityInfosFormIDs[j].LowValue,
-              LowReconverValue: QuantityInfosFormIDs[j].LowReconverValue,
-              LowAlarmLevel: QuantityInfosFormIDs[j].LowAlarmLevel,
-              Low2Value: QuantityInfosFormIDs[j].Low2Value,
-              Low2ReconverValue: QuantityInfosFormIDs[j].Low2ReconverValue,
-              Low2AlarmLevel: QuantityInfosFormIDs[j].Low2AlarmLevel,
-              QuantityValueUnit:
-                epolicyRealDataInfo[i].QuantityValid == true ? Qvalue + QuantityInfosFormIDs[j].QuantityUnit : '无效',
-              AlertTrigger: QuantityInfosFormIDs[j].AlertTrigger,
-              Alert0Show: QuantityInfosFormIDs[j].Alert0Show || '正常',
-              Alert1Show: QuantityInfosFormIDs[j].Alert1Show || '告警',
-              AlertLevel: QuantityInfosFormIDs[j].AlertLevel,
-              QuantityDescription: QuantityInfosFormIDs[j].QuantityDescription,
-              QuantityAlarmEnable: QuantityAlarmEnableMap[QuantityInfosFormIDs[j].QuantityAlarmEnable],
-              QuantityType: QuantityInfosFormIDs[j].QuantityType,
-              QuantityAlarmAckFlag: epolicyRealDataInfo[i].QuantityAlarmAckFlag == true ? '是' : '否',
-              QuantityValueTime: DelMilliseconds(epolicyRealDataInfo[i].QuantityValueTime),
-              QuantityAlarmUUID: QuantityInfosFormIDs[j].QuantityAlarmUUID,
-              QuantityAlarmTime: DelMilliseconds(QuantityInfosFormIDs[j].QuantityAlarmTime),
-            })
-          }
-        }
-      }
     }
     function HandleHR(node) {
       GetQinfo(node)

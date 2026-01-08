@@ -36,7 +36,7 @@ const getShow = computed(() => unref(getLoginState) === LoginStateEnum.LOGIN)
 // 获取配置配置文件的token 有效时间
 let TokenTime = 3600000// 默认值以防无法读到配置文件
 let xhr = new XMLHttpRequest()
-xhr.open('GET', './config.json', true)
+xhr.open('GET', '/config.json', true)
 xhr.send(null)
 xhr.onreadystatechange = function () {
   if (xhr.status === 200 && xhr.readyState === 4) {

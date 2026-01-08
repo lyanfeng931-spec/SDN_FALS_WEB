@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import BatchEditModal from './BatchEditModal.vue'
-import { EpolicyStore } from '@/store/modules/EpolicycfgStore'
 import { ref, computed, reactive, onActivated, onDeactivated } from 'vue'
 import { getTreeMenuRouteStore } from '@/store/modules/treeMenuRoute'
 import AddTreeNodeModal from './AddTreeNodeModal.vue'
@@ -22,7 +21,6 @@ import {cloneDeep} from 'es-toolkit'
 import { omitFalsy } from '@/utils/omitFalsy'
 import type { TreeNode as TreeNodeType } from './types'
 import dayjs from 'dayjs'
-import { getInstancesInfosByID } from '@/api/sys/Epolicycfg/Epolicycfg'
 // import { key } from '@/store/modules/roleManage'
 
 const isRowRelated = ref (true) as any
@@ -104,7 +102,6 @@ const KBoolF = ref('')
 const KNull = ref('')
 let MenuKey = '' as any
 
-const epolicyStore = EpolicyStore()
 const [registerMThreshold, { openModal: openModalThreshold }] = useModal()
 //是否同时显示节点信息以及关联量信息
 const IShowNodeQinfo = ref(true)
@@ -973,21 +970,9 @@ function getQInfo(DataSetID, treenodeid) {
         QuantityIDs: Qdata.result.CUQuantityIDs.map((item) => item.QuantityID),
       }
       let Qinfo = [] as any
-      let EplicyIDs = IDs.QuantityIDs.filter((item) => item.indexOf('EPOLICY') != -1)
-      const CUQID = IDs.QuantityIDs.filter((item) => !item.startsWith('EPOLICY_'))
-      Promise.all([
-        CUQID.length ? AMcfgStore.GetQuantityInfosFormIDs({ QuantityIDs: CUQID }) : Promise.resolve(null),
-        EplicyIDs.length > 0 ? epolicyStore.GetQuantityInfosFormIDs({ QuantityIDs: EplicyIDs }) : Promise.resolve(null),
-      ]).then((results) => {
-        const amcfgResult = results[0]?.result
-        const epolicyResult = results[1]?.result
-        if (amcfgResult && epolicyResult) {
-          Qinfo = [...amcfgResult, ...epolicyResult]
-        } else if (results[1]) {
-          Qinfo = epolicyResult
-        } else if (amcfgResult) {
-          Qinfo = amcfgResult
-        }
+      AMcfgStore.GetQuantityInfosFormIDs({ QuantityIDs: IDs.QuantityIDs }).then((result) => {
+        const amcfgResult = result?.result
+        Qinfo = amcfgResult || []
         dataRelationalQ.value = []
         for (let i = 0; i < Qinfo.length; i++) {
           dataRelationalQ.value.push({
@@ -1629,24 +1614,6 @@ function GoAmPage() {
   let path = '/aMconfig/' + encodeURIComponent(Record_Table.value.CUID) + '/' + encodeURIComponent(Record_Table.value.DeviceID)
   router.push(path)
 }
-//跳转策略管理
-async function GoEplPage() {
-  const { result } = await getInstancesInfosByID(Record_Table.value.DeviceID.split('@')[1])
-  const TemID = result[0].TemplateID
-  const R_node_info = {
-    type: 'Ins',
-    ID: Record_Table.value.DeviceID.split('@')[1],
-    key: `${TemID}S${Record_Table.value.DeviceID.split('@')[1]}`,
-    parent: { key: TemID },
-    title: '',
-    InstancesType: 'COMPUTED',
-  }
-  localStorage.setItem('EpolicyTreeNode', JSON.stringify(R_node_info))
-  setTimeout(() => {
-    router.push('/datacfg/epolicycfg')
-  }, 20)
-}
-
 function ReportModal(type) {
   let MapKbool = {
     true: true,
@@ -2013,11 +1980,8 @@ function updatePageSize(size: number, pagination: typeof pagination1.value) {
                   </template>
                   跳转监控数据
                 </a-menu-item>
-                <a-menu-item @click="GoAmPage" v-if="Record_Table.QuantityID.indexOf('EPOLICY') == -1"
+                <a-menu-item @click="GoAmPage"
                   ><template #icon> <Icon icon="跳转|svg" /> </template>跳转采集管理</a-menu-item
-                >
-                <a-menu-item @click="GoEplPage" v-if="Record_Table.QuantityID.indexOf('EPOLICY') !== -1"
-                  ><template #icon> <Icon icon="跳转|svg" /> </template>跳转策略管理</a-menu-item
                 >
               </a-menu>
             </template>

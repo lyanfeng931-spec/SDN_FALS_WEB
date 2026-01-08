@@ -160,8 +160,7 @@ function HandlAmfData(RealDataInfo, QuantityInfosFormIDs) {
   for (let j = 0; j < QuantityInfosFormIDs.length; j++) {
     for (let i = 0; i < RealDataInfo.length; i++) {
       if (
-        RealDataInfo[i].QuantityID == QuantityInfosFormIDs[j].QuantityID &&
-        QuantityInfosFormIDs[j].QuantityID.indexOf('EPOLICY') === -1
+        RealDataInfo[i].QuantityID == QuantityInfosFormIDs[j].QuantityID
       ) {
         //160
         let Qvalue = ''

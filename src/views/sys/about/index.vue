@@ -101,7 +101,6 @@ const columns1 = ref<TableColumnsType>([
 ])
 const systemStore = useSystemStore()
 
-const { IsUseEpolicy } = systemStore.serviceConfig
 const data1 = ref([
   {
     AppName: 'Web',
@@ -142,16 +141,6 @@ const data1 = ref([
     ServerConState: '连接失败',
     show: true,
   },
-  {
-    AppName: '策略管理(EPolicyManager_win)',
-    AppVersion: '获取失败',
-    AppBuildTime: '获取失败',
-    AppInfo: false,
-    Info: [],
-    WsConState: '无',
-    ServerConState: '连接失败',
-    show: IsUseEpolicy,
-  },
 ])
 
 const tableData = computed(() => data1.value.filter(item => item.show))
@@ -160,7 +149,6 @@ onMounted(async () => {
   GetEcuApplicationInfo()// 1
   GetEconfApplicationInfo()// 2
   GetEuserApplicationInfo()// 3
-  GetEpolicyApplicationInfo()// 4
 })
 const RecordTable = ref('') as any
 const rightClick = computed(() => (record) => {
@@ -245,27 +233,6 @@ async function GetEuserApplicationInfo() {
     ErrorHandle(err)
   }
 }
-async function GetEpolicyApplicationInfo() {
-  try {
-    const { result } = await getEpolicyfApplicationInfo()
-    data1.value[4] = {
-      AppName: result.AppName,
-      AppVersion: result.AppVersion,
-      AppBuildTime: `${result.AppBuildData} ${result.AppBuildTime}`,
-      AppInfo: true,
-      Info: result,
-      WsConState: '无',
-      ServerConState: '连接成功',
-      show: IsUseEpolicy,
-    }
-  }
-  catch (err) {
-    data1.value[4].ServerConState = '连接失败'
-    data1.value[4].AppVersion = '获取失败'
-    data1.value[4].AppBuildTime = '获取失败'
-    ErrorHandle(err)
-  }
-}
 const AppKyes = ref ([
   ['AppName', '应用程序名称'],
   ['AppVersion', '应用程序版本'],
@@ -316,24 +283,9 @@ function Threshold() {
     RecordTable.value = data1.value[2]
     IshowModal.value = true
   }
-  else if (RecordTable.value.AppName.includes('ECameraManager_win')) {
-    GetEcameraApplicationInfo()// 3
-    RecordTable.value = data1.value[3]
-    IshowModal.value = true
-  }
   else if (RecordTable.value.AppName.includes('EUserManager_win')) {
     GetEuserApplicationInfo()// 4
     RecordTable.value = data1.value[4]
-    IshowModal.value = true
-  }
-  else if (RecordTable.value.AppName.includes('EPolicyManager_win')) {
-    GetEpolicyApplicationInfo()// 5
-    RecordTable.value = data1.value[5]
-    IshowModal.value = true
-  }
-  else if (RecordTable.value.AppName.includes('EAutoPIManager_win')) {
-    GetApplicationInfo()// 6
-    RecordTable.value = data1.value[6]
     IshowModal.value = true
   }
   else {

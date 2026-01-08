@@ -21,15 +21,6 @@ const dashboard: AppRouteModule = {
         title: '配置管理',
       },
     },
-    {
-      path: 'epolicycfg',
-      name: 'epolicycfg',
-      component: () => import('@/views/powercomweb/datacfg/EpolicycfgInstances/index.vue'),
-      meta: {
-        icon: 'epolicycfg|svg',
-        title: '策略管理',
-      },
-    },
   ],
 }
 

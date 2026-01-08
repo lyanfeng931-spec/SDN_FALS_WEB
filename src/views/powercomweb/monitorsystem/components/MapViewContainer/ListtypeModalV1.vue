@@ -484,11 +484,7 @@ const rightClick = computed(() => (record) => {
       } else {
         menuHline.value = true
       }
-      if (record.NodesID.indexOf('EPOLICY') !== -1) {
-        IShowMenu.value = false
-      } else {
-        IShowMenu.value = true
-      }
+      IShowMenu.value = true
       if (RecordQ_Data.value.QuantityTypeString == '遥控') {
         YTYKInfo.value = RecordQ_Data.value
         YKYType.value = 'YK'

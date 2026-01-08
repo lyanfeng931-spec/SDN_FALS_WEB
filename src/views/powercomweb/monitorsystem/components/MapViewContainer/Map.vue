@@ -1181,7 +1181,7 @@ async function calculateAlarmCount(){
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-image: url('/gif/map.gif');
+  background-image: url('../../../../../assets/gif/map.gif');
 }
 
 #Echartmap {

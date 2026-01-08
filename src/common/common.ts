@@ -623,7 +623,7 @@ export const HRStopReson = {
 export function GetConfig(name) {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest()
-    xhr.open('GET', './config.json', true)
+    xhr.open('GET', '/config.json', true)
     xhr.onreadystatechange = function () {
       if (xhr.readyState === 4) {
         if (xhr.status === 200) {

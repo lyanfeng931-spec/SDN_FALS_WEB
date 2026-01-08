@@ -49,9 +49,7 @@ onMounted(async () => {
   display: flex;
   justify-content: center; /* 水平居中 */
   align-items: center; /* 垂直居中 */
-  // background-image: url('/gif/login.gif');
   background-image: url('../../../assets/gif/login.gif');
-  // background-image: url('../../../assets/images/login/background.png');
   /* 设置背景图片 */
   background-size: cover;
   /* 使背景图片充满div */

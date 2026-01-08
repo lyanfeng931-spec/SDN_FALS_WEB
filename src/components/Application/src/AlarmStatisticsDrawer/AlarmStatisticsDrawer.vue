@@ -29,13 +29,11 @@ import AMHisQuantityShieldInfos from '@/views/powercomweb/datacfg/AMconfig/compo
 import AMhistroyAlarmInfos from '@/views/powercomweb/datacfg/AMconfig/components/AMhistroyAlarmInfos.vue'
 import AMhistroyCurve from '@/views/powercomweb/datacfg/AMconfig/components/AMhistroyCurve.vue'
 import QuantityShieldInfosModal from '@/views/powercomweb/datacfg/AMconfig/components/QuantityShieldInfosMoadl.vue'
-import HisCalculatedamountAlarm from '@/views/powercomweb/datacfg/EpolicycfgInstances/components/HisCalculatedamountAlarm.vue'
 import { formatName } from './shared'
 
 const [registerMConfirm, { openModal: openModal1 }] = useModal()
 const [registerQuantityShieldInfosModal, { openModal: openModal2 }] = useModal()
 const [registerHisAlarmModal, { openModal: openModal3 }] = useModal()
-const [registerHisCalcAlarmModal, { openModal: openModal4 }] = useModal()
 const [registerAMHisQuantityShieldInfos, { openModal: openModal5 }] = useModal()
 const [registerHistoryCurve, { openModal: openModal6 }] = useModal()
 
@@ -418,11 +416,7 @@ function blockAll() {
 const HisAlarmInfo = ref<any>()
 function historyAlarm(row: RowVO) {
   HisAlarmInfo.value = row
-  if (row.QuantityID.includes('EPOLICY_')) {
-    openModal4()
-  } else {
-    openModal3()
-  }
+  openModal3()
 }
 
 function historyBlock(row: RowVO) {
@@ -753,7 +747,6 @@ function updatePageSize(size: number) {
     <AMAckQuantityAlarms :AckInfo="AckInfo" @register="registerMConfirm" @update-table="reload" />
     <QuantityShieldInfosModal :AckInfo="AckInfo" ShielTitle="量屏蔽" @register="registerQuantityShieldInfosModal" @upadtedata3="reload" />
     <AMhistroyAlarmInfos :HAlarmInfo="HisAlarmInfo" @register="registerHisAlarmModal" />
-    <HisCalculatedamountAlarm :Record_data="[[HisAlarmInfo], '']" :RecordTreeNode="{ ID: HisAlarmInfo?.DeviceID?.split('@')?.[1] || '' }" @register="registerHisCalcAlarmModal" />
     <AMHisQuantityShieldInfos
       :HAlarmInfo="HisAlarmInfo"
       :IShieldparm="true"

@@ -4,7 +4,4 @@ export default{
   globalcfg:'globalcfg',
   AMconfig:'AMconfig',
   managecfg:'managecfg',
-  epolicycfg:'epolicycfg',
-  epolicycfgTem:'epolicycfgTem',
-  epolicycfgInstances:'epolicycfgInstances',
 }

@@ -8,7 +8,6 @@ import { DelMilliseconds, ErrorHandle } from '@/common/common'
 import { BasicModal, useModalInner } from '@/components/Modal'
 import { AmcfgStore } from '@/store/modules/amconfigStore'
 import { useAppStore } from '@/store/modules/app'
-import { EpolicyStore } from '@/store/modules/EpolicycfgStore'
 
 export default defineComponent({
   components: { BasicModal },
@@ -344,8 +343,7 @@ export default defineComponent({
         UseEndTime: checkedEndTime.value,
       }
       message.loading({ content: '数据查询中', key: '1' })
-      const isEPolicy = props.HQuantityid[0].QuantityID.startsWith('EPOLICY_')
-      const method = isEPolicy ? epolicyStore.GetHisDataInfos : Hisdata.GetHisDataInfos
+      const method = Hisdata.GetHisDataInfos
       method(data).then((result) => {
         if (result.result.length > 0) {
           message.success({ content: '查询成功', key: '1' })
@@ -520,7 +518,6 @@ export default defineComponent({
       },
       { deep: true },
     )
-    const epolicyStore = EpolicyStore()
     function HadleData(newData) {
       if (newData && newData[1] === '实时告警') {
         DataInfos = newData[0]
@@ -528,8 +525,7 @@ export default defineComponent({
         let IDs = {
           QuantityIDs: [newData[0].QuantityID],
         }
-        const isEPolicy = newData[0].QuantityID.startsWith('EPOLICY_')
-        const method1 = isEPolicy ? epolicyStore.GetQuantityInfosFormIDs : Hisdata.GetQuantityInfosFormIDs
+        const method1 = Hisdata.GetQuantityInfosFormIDs
         method1(IDs).then((res) => {
           let result = res.result[0]
           part2Data.UpValue = result.UpValue
@@ -546,7 +542,7 @@ export default defineComponent({
           // maxY = Math.max(...[part2Data.Up2Value,part2Data.UpValue,part2Data.LowValue,part2Data.Low2Value,part3Data.part3Max]) || parseInt(part3Data.part3Max) + 5
           getHistoryData(timeValue.value[0], timeValue.value[1])
         })
-        const method2 = isEPolicy ? epolicyStore.GetQRealDataInfos : Hisdata.GetRealDataInfo
+        const method2 = Hisdata.GetRealDataInfo
         method2(IDs).then((res) => {
           let result = res.result[0]
           part2Data.QuantityValue = result.QuantityValue// + result.QuantityUnit;

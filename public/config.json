@@ -7,8 +7,6 @@
   "ECONF_socketUrl": "/econf/ws",
   "IsUseRPADes": "是否使用自动巡检功能true为使用,false为不使用",
   "IsUseRPA": true,
-  "IsUseEpolicyDes": "是否使用策略管理功能true为使用,false为不使用",
-  "IsUseEpolicy": true,
   "JKDataRefreshTimeDes": "监控数据量列表刷新时间 单位秒(s)",
   "JKDataRefreshTime": 60,
   "LoginTokenTimeDes": "用户登录系统在线时长 单位秒(s) 超时后接口不可再调用需要退出重新登陆系统",
