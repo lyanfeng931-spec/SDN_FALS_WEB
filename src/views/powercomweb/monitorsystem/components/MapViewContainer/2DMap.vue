@@ -163,7 +163,6 @@ function initMap() {
       map: new MapLibre({
         style: {
           version: 8,
-          // glyphs: 'http://10.10.25.251:8888/fonts/{fontstack}/{range}.pbf',
           name: 'Local Raster Tiles',
           sources: {
             'local-raster-tiles': {

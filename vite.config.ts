@@ -34,13 +34,7 @@ export default ({ command, mode }: ConfigEnv): UserConfig => {
   const varRoute = createProxy(VITE_PROXY)
 
   varRoute['^/eagle/'] = {
-    target: 'http://10.10.25.251:8888',
-    // target: 'http://10.10.25.93:8888',
-    // target: 'http://10.10.25.94:8888',
-    // target: 'http://10.10.25.38:8880',
-    // target: 'http://10.10.25.80:8888',
-    // target: 'http://10.10.25.63:8888',
-    // target: 'http://10.10.25.33:8888',
+    target: 'http://10.10.25.122:8888',
     changeOrigin: true,
   }
   return {
