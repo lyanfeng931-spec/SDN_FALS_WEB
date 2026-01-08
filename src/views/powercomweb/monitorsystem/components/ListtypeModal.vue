@@ -262,7 +262,6 @@ export default defineComponent({
       }
     });
     onMounted(()=>{
-      SerchVideo()
       nextTick(()=>{
         if(props.ListInfo.TreeNodeType === "ntDevice" ){
           if(props.ListInfo.ChildTreeNodeExInfos == null || props.ListInfo.ChildTreeNodeExInfos == undefined ||  props.ListInfo.ChildTreeNodeExInfos.length == 0){//设备层
@@ -373,16 +372,8 @@ export default defineComponent({
       //},1000)
       
     }
-    const ListDiv2 = ref('ListDiv22') as any;
-    function handleTabClick(tab){
-      activeKey.value = tab;
-    }
     function handleTabClicklist(tab){
       activeKeyList.value = tab;
-    }
-    //视频配置
-    function OpenVideoCfg(){
-      
     }
     let HisTreeID = '' as any;
     function GoPage(){
@@ -656,14 +647,9 @@ export default defineComponent({
       showSetQuantityComputeMethod,
       qrsyclick,
       registerMConfirm,
-      registerHistoryAlarmVideo,
       infotitle,
       EnterNext,
-      recordVideo,
-      ListDiv2,
       activeKey,
-      handleTabClick,
-      OpenVideoCfg,
       minWidth,
       QID,
       GoPage,
@@ -722,7 +708,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div :class="ListDiv2" :style="minWidth">
+  <div :style="minWidth">
     <!-- 节点类型为device -->
     <div  style="width:100%;" class="DefaultTable" v-if="showType == 'device'">
       <div style="color:yellow;width:100%;text-align:center;font-size:18px;height: 28px;">
@@ -932,9 +918,8 @@ export default defineComponent({
       
     </div>
   </div>
-  <!-- 没有视频设备  -->
-  <div :class="ListDiv2" v-show="activeKey == '1'" :style="minWidth">
-    <!-- 节点类型为device -->
+  <!-- 节点类型为device -->
+  <div :style="minWidth">
     <div  style="width:100%;;" class="DefaultTable" v-if="showType == 'device'">
       <div style="color:yellow;width:100%;text-align:center;font-size:18px;height: 4%;">
           <a-dropdown :trigger="['contextmenu']" >
@@ -1147,9 +1132,6 @@ export default defineComponent({
       </div>
     </div>
   </div>
-  <div :class="ListDiv2" v-show="activeKey == '2'">
-    <ListCamera :recordVideo="recordVideo"></ListCamera>
-  </div>
   <AMhistroyCurve
     @register="registerAMhistroyCurve"
     :HStationName="HStationName"
@@ -1182,16 +1164,6 @@ export default defineComponent({
 .ListDiv1{
   width: 100%;
   background-color:#0a264c
-}
-.ListDiv2{
-  width: 100%;
-  background-color:#0a264c;
-  cursor: pointer;
-}
-.ListDiv22{
-  width: 100%;
-  background-color:#0a264c;
-  cursor: pointer;
 }
 
 </style>

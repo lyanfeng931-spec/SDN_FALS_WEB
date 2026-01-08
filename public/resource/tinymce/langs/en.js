@@ -162,8 +162,6 @@ tinymce.addI18n('es', {
   'The URL you entered seems to be an email address. Do you want to add the required mailto: prefix?': 'El enlace que has introducido no parece ser una direcci\u00f3n de correo electr\u00f3nico. Quieres a\u00f1adir el prefijo necesario mailto: ?',
   'The URL you entered seems to be an external link. Do you want to add the required http:\/\/ prefix?': 'El enlace que has introducido no parece ser una enlace externo. Quieres a\u00f1adir el prefijo necesario http:\/\/ ?',
   'Link list': 'Lista de enlaces',
-  'Insert video': 'Insertar video',
-  'Insert\/edit video': 'Insertar\/editar video',
   'Insert\/edit media': 'Insertar\/editar medio',
   'Alternative source': 'Enlace alternativo',
   'Alternative source URL': 'Origen de URL alternativo',

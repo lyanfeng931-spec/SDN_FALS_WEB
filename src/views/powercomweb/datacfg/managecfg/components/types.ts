@@ -24,12 +24,7 @@ export interface TreeNodeDisplayTypeData {
 }
 
 export interface TreeNodeResData {
-  TreeOlineVideoData: TreeOlineVideoData
   EpolicyResourceinfo: EpolicyResourceinfo
-}
-
-export interface TreeOlineVideoData {
-  V_ViedeoID: string
 }
 
 export interface EpolicyResourceinfo {

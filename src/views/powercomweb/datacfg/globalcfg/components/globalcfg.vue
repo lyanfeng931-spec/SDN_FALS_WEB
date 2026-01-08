@@ -11,17 +11,14 @@ export default defineComponent({
     const checked = ref(false) as any
     const NotConfigchecked = ref() as any
     const NotConfigSY = ref() as any
-    const NotConfigVideo = ref() as any
     const AlarmNotfication = AficationStore()
     AlarmNotfication.$onAction(({ name, args }) => {
       if (name == 'setAlarmState') {
         setTimeout(() => {
           NotConfigchecked.value = AlarmNotfication.getAlarmState[0]
           NotConfigSY.value = AlarmNotfication.getAlarmState[1]
-          NotConfigVideo.value = AlarmNotfication.getAlarmState[2]
           localStorage.setItem('IsTC', NotConfigchecked.value)
           localStorage.setItem('IsSY', NotConfigSY.value)
-          localStorage.setItem('IsVideo', NotConfigVideo.value)
         }, 10)
       }
       if (name == 'setAlarmglobalconfig') {
@@ -37,15 +34,13 @@ export default defineComponent({
       let NotAlarmInfo = [] as any
       let IsTC = localStorage.getItem('IsTC') == 'true' ? true : (false as any)
       let IsSY = localStorage.getItem('IsSY') == 'true' ? true : (false as any)
-      let IsVideo = localStorage.getItem('IsVideo') == 'true' ? true : (false as any)
       if (IsTC !== '' && IsTC !== null) {
-        NotAlarmInfo = [IsTC, IsSY, IsVideo]
+        NotAlarmInfo = [IsTC, IsSY]
         NotConfigchecked.value = IsTC
         NotConfigSY.value = IsSY
-        NotConfigVideo.value = IsVideo
       }
       else {
-        NotAlarmInfo = [NotConfigchecked.value, NotConfigSY.value, NotConfigVideo.value]
+        NotAlarmInfo = [NotConfigchecked.value, NotConfigSY.value]
       }
       AlarmNotfication.setAlarmState(NotAlarmInfo)
 
@@ -88,7 +83,7 @@ export default defineComponent({
       () => NotConfigchecked.value,
       (data) => {
         // localStorage.setItem('NotConfigchecked',data)
-        let NotAlarmInfo = [data, NotConfigSY.value, NotConfigVideo.value]
+        let NotAlarmInfo = [data, NotConfigSY.value]
         AlarmNotfication.setAlarmState(NotAlarmInfo)
         if (data == false) {
           ISdisabledNotConfigSY.value = true
@@ -103,15 +98,7 @@ export default defineComponent({
       () => NotConfigSY.value,
       (data) => {
         // localStorage.setItem('NotConfigSY',data)
-        let NotAlarmInfo = [NotConfigchecked.value, data, NotConfigVideo.value]
-        AlarmNotfication.setAlarmState(NotAlarmInfo)
-      },
-    )
-    // 告警视频
-    watch(
-      () => NotConfigVideo.value,
-      (data) => {
-        let NotAlarmInfo = [NotConfigchecked.value, NotConfigSY.value, data]
+        let NotAlarmInfo = [NotConfigchecked.value, data]
         AlarmNotfication.setAlarmState(NotAlarmInfo)
       },
     )
@@ -122,7 +109,6 @@ export default defineComponent({
       checked,
       NotConfigchecked,
       NotConfigSY,
-      NotConfigVideo,
     }
   },
 })
@@ -144,13 +130,7 @@ export default defineComponent({
           是否发出告警声音
         </a-checkbox>
       </div>
-      <!-- <div style="width: 11%; height: 100%; min-width: 190px">
-        <a-checkbox v-model:checked="NotConfigVideo">
-          是否弹出告警视频
-        </a-checkbox>
-      </div> -->
     </div>
-
     <div class="bg-[#40aeff] text-white w-[520px] flex justify-center">监控数据告警过滤设置</div>
     <div style="display:flex;align-items: center; margin-top: 3%;">
       <a-checkbox v-model:checked="checked" class="lhx_globalcfgcheckbox" />

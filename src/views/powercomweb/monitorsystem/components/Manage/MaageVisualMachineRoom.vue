@@ -16,7 +16,6 @@ function handleTabClick(value: string) {
   localStorage.setItem('__ViewType__', value === '1' ? 'map' : 'list')
 }
 function IsshowTab() {
-  // No video tab needed
 }
 </script>
 

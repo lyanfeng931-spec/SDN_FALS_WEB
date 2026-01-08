@@ -53,27 +53,6 @@ const focusPresetLayout: GridItemProps[] = [
   { x: 0, y: 0, w: 30, h: 24, i: 'main', static: true },
 ]
 
-const IShowVideoTab = ref(false)
-
-onMounted(() => {
-  nextTick(() => {
-    IsshowTab()
-  })
-})
-
-function IsshowTab() {
-  IShowVideoTab.value = false
-  if (props.nodeInfo && props.nodeInfo.ChildTreeNodeExInfos) {
-    props.nodeInfo.ChildTreeNodeExInfos.forEach((item) => {
-      if (item.TreeNodeResData && item.TreeNodeResData.TreeOlineVideoData) {
-        if (item.TreeNodeResData.TreeOlineVideoData.V_ViedeoID && item.TreeNodeResData.TreeOlineVideoData.V_ViedeoID !== '') {
-          IShowVideoTab.value = true
-        }
-      }
-    })
-  }
-}
-
 const EXPANDED_STORAGE_KEY = '__MapExpanded__'
 const isExpanded = ref(localStorage.getItem(EXPANDED_STORAGE_KEY) === 'true')
 watch(isExpanded, (val) => {

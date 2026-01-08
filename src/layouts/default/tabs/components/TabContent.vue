@@ -232,7 +232,6 @@ export default defineComponent({
 
             <a-menu-item key="6"><template #icon><Icon icon="详细信息|svg" /></template>查询当前量告警</a-menu-item>
             <a-menu-item v-if="['root', 'unit', 'device'].includes(cutype)" key="10"><template #icon><Icon icon="历史告警|svg" /></template>查询历史量告警</a-menu-item>
-            <a-menu-item key="GetHisvideo"><template #icon><Icon icon="详细信息|svg" /></template>查询历史告警视频</a-menu-item>
             <a-menu-item v-if="['root'].includes(cutype)" key="8"><template #icon><Icon icon="查询诊断历史|svg" /></template>查询历史采集单元通信状态</a-menu-item>
             <a-menu-item v-if="['unit'].includes(cutype)" key="9"><template #icon><Icon icon="查询诊断历史|svg" /></template>查询历史设备通信状态</a-menu-item>
 

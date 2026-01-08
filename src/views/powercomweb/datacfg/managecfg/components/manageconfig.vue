@@ -113,9 +113,6 @@ const NodeactiveKey = ref('节点信息') as any
 const ISLedgercfg = ref(true)
 const TreeNode = ref('') as any
 
-//视频设备数据定义
-const RecordVideoDeviceInfo = ref(null) as any
-
 const TreeMenuRouteStore = getTreeMenuRouteStore()
 // 电压等级配置成功后的自动刷新
 const Editlength = ref(0)
@@ -1354,7 +1351,6 @@ datacfgInstance.$onAction(({ name, args }) => {
 //页面控制显示
 function PageShow(node) {
   RecordCurrentNode.value = node
-  RecordVideoDeviceInfo.value = null
 }
 function DelTNode() {
   IsDelNode.value = false
@@ -1401,14 +1397,8 @@ function handleNodeTabClick(tab) {
 function GoNewPage(type) {
   if (type == '1') {
     if (Record_Tablenode.value) {
-      //表格
-      if (Record_Tablenode.value.TreeNodeDescribe.includes('视频')) {
-        let path = '/datacfg/videocfg'
-        router.push(path)
-      } else {
-        let path = '/datacfg/aMconfig'
-        router.push(path)
-      }
+      let path = '/datacfg/aMconfig'
+      router.push(path)
     }
   } else {
     let path = '/monitorsystem/N' + Record_node.TreeNodeID.replace(/@/g, 'r') + 'S'
@@ -1815,7 +1805,7 @@ function updatePageSize(size: number, pagination: typeof pagination1.value) {
                 <a-menu-item key="0" @click="Searchtreenode()">
                   <template #icon> <Icon icon="SearchOut|svg" /> </template>搜索节点
                 </a-menu-item>
-                <a-menu-item key="1" @click="Addtreenode()" v-show="ISOperatedTree" :disabled="ISHKVideoCfg">
+                <a-menu-item key="1" @click="Addtreenode()" v-show="ISOperatedTree">
                   <template #icon> <Icon icon="添加节点|svg" /> </template>添加节点
                 </a-menu-item>
                 <a-menu-item key="2" @click="Edittreenode()" v-show="ISOperatedTree"
@@ -2032,19 +2022,12 @@ function updatePageSize(size: number, pagination: typeof pagination1.value) {
               </a-menu>
             </template>
           </a-dropdown>
-          <HKVideoCfg
-            v-if="ISHKVideoCfg && activeKey == '6'"
-            :RecordVideoDeviceInfo="RecordVideoDeviceInfo"
-            @DeviceState="DeviceState"
-            @CloseTimer="CloseTimer"
-          />
-          <PTZPreatData v-if="ISHKVideoCfg && activeKey == '7'" :TreeNode="TreeNode" />
         </div>
       </div>
     </div>
   </div>
   <AddTreeNodeModal @register="registerMAddTreeNode" @HandleAddNode="HandleAddNode" />
-  <DelTreeNodeModal @register="registerMDelTreeNode" @DelVideo="DelVideo" @DelTNode="DelTNode" />
+  <DelTreeNodeModal @register="registerMDelTreeNode" @DelTNode="DelTNode" />
   <EditTreeNodeModal @register="registerMEditTreeNode" :TreeNode="TreeNode" />
   <LedgerModal @register="registerMLedger" :ISLedgercfg="ISLedgercfg" :selectedRowKeysNode="selectedRowKeysNode" />
   <RelationalQuantityModal @register="registerMRelationalQuantity" @UPdateRelateInfo="UPdateRelateInfo" />

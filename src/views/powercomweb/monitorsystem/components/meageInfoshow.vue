@@ -280,8 +280,6 @@ export default defineComponent({
           } else if (DeviceType == '803') {
             displayType('Enviacquisition')
             GetQinfo()
-          } else if (DeviceType == '801') {
-            displayType('OlineVideo')
           } else if (DeviceType == '700') {
             displayType('ATS')
             GetQinfo()

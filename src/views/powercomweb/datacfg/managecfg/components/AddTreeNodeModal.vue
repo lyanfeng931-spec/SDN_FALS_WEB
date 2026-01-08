@@ -89,29 +89,6 @@
         <a-input class="lhx_AddTreeNodeModalnr" v-model:value="data.filename" tabindex="3" />
       </div>
     </div>
-    <div v-if="data.TreeNodeType == 'ntDevice' && CustomType == 'OlineVideo'">
-      <a-input class="lhx_AddTreeNodeModallx" value="视频设备名称" onfocus="this.blur()" />
-      <a-input class="lhx_AddTreeNodeModalnr" v-model:value="V_DeviceName" tabindex="3" />
-      <a-input class="lhx_AddTreeNodeModallx" value="视频设备类型" onfocus="this.blur()" />
-      <a-select v-model:value="V_DeviceType" class="lhx_AddTreeNodeModalnr2">
-        <a-select-option value="HikVisionDevice" tabindex="4">海康设备</a-select-option>
-      </a-select>
-      <a-input class="lhx_AddTreeNodeModallx" value="视频设备IP" onfocus="this.blur()" />
-      <a-input class="lhx_AddTreeNodeModalnr" v-model:value="V_DeviceIPAddress" tabindex="5" />
-      <a-input class="lhx_AddTreeNodeModallx" value="视频设备端口" onfocus="this.blur()" />
-      <a-input class="lhx_AddTreeNodeModalnr" v-model:value="V_DevicePort" tabindex="6" />
-      <a-input class="lhx_AddTreeNodeModallx" value="视频设备用户名" onfocus="this.blur()" />
-      <a-input class="lhx_AddTreeNodeModalnr" v-model:value="V_DeviceUsername" tabindex="7" />
-      <a-input class="lhx_AddTreeNodeModallx" value="视频设备密码" onfocus="this.blur()" />
-      <a-input class="lhx_AddTreeNodeModalnr" v-model:value="V_DevicePassword" />
-      <a-input class="lhx_AddTreeNodeModallx" value="视频设备描述" onfocus="this.blur()" />
-      <a-input class="lhx_AddTreeNodeModalnr" v-model:value="V_DeviceDescribe" tabindex="8" />
-      <a-input class="lhx_AddTreeNodeModallx" value="是否启用视频设备" onfocus="this.blur()" />
-      <a-select v-model:value="V_DeviceEnable" class="lhx_AddTreeNodeModalnr2">
-        <a-select-option value="true" tabindex="9">启用</a-select-option>
-        <a-select-option value="false" tabindex="10">不启用</a-select-option>
-      </a-select>
-    </div>
     <div v-if="data.TreeNodeType === 'ntDevice'" style="display: flex">
       <a-input class="lhx_AddTreeNodeModallx" value="设备标识名称" onfocus="this.blur()" />
       <a-input class="lhx_AddTreeNodeModalnr" v-model:value="data.TreeNodeRefObjectID" tabindex="3" />
@@ -261,7 +238,6 @@
   import type { SelectProps } from 'ant-design-vue'
   import { datacfgStore } from '@/views/powercomweb/datacfg/components/datacfg'
   import { getTreeMenuRouteStore } from '@/store/modules/treeMenuRoute'
-  // import { useEcameraStore } from '@/store/modules/VideoCfgStore'
   import { TabKeyKZ } from '@/common/common'
   import { ErrorHandle } from '@/common/common'
 import { nanoid } from 'nanoid'
@@ -269,29 +245,15 @@ import { nanoid } from 'nanoid'
     components: { BasicModal },
     setup(props, { emit }) {
       const FirstInput = ref(null) as any
-      //网络视频设备 数据定义
-      const V_DeviceEnable = ref('true') //是否启用视频设备 下拉框
-      const V_DeviceType = ref() //视频设备类型 下拉框
-      const V_DeviceName = ref() //设备名称
-      const V_DeviceIPAddress = ref() //设备IP
-      const V_DevicePort = ref() //设备端口
-      const V_DeviceUsername = ref() //用户名
-      const V_DevicePassword = ref() //密码
-      const V_DeviceDescribe = ref() //描述
-      //视频存储厂库
-      // const cameraStore = useEcameraStore()
       const TreeMenuRouteStore = getTreeMenuRouteStore()
       const loading = ref(true)
       const [register, { setModalProps, closeModal }] = useModalInner()
       const datacfgInstance = datacfgStore()
-
       const GroupID = ref()
       const DataSetID = ref('')
-
       const optionsTreeNodeType = ref<SelectProps['options']>() as any
       const TreeNodeDisplayType = ref('dtCustom')
       const optionsTreeNodeDisplayType = ref<SelectProps['options']>() as any
-
       const CustomType = ref()
       const optionsCustomType = ref<SelectProps['options']>() as any
       const ZoomScale = ref()
@@ -361,7 +323,6 @@ import { nanoid } from 'nanoid'
               // { value: 'singleATS', label: '单ATS' },
               // { value: 'NoneATS', label: '无ATS' },
               { value: 'UPS', label: 'UPS' },
-              { value: 'OlineVideo', label: '网络视频设备' },
             ]
           }
         }
@@ -535,7 +496,6 @@ import { nanoid } from 'nanoid'
               SvgFileName: '',
             },
             TreeNodeResData: {
-              TreeOlineVideoData: { V_ViedeoID: '' },
               EpolicyResourceinfo: {},
             },
             TreeNodeRegionData: RegionData.value,
@@ -561,7 +521,6 @@ import { nanoid } from 'nanoid'
                   SvgFileName: '',
                 },
                 TreeNodeResData: {
-                  TreeOlineVideoData: { V_ViedeoID: '' },
                   EpolicyResourceinfo: {},
                 },
                 TreeNodeRegionData: RegionData.value || [],
@@ -628,14 +587,6 @@ import { nanoid } from 'nanoid'
         openfile,
         deletefile,
         fileChange,
-        V_DeviceEnable,
-        V_DeviceType,
-        V_DeviceName,
-        V_DeviceIPAddress,
-        V_DevicePort,
-        V_DeviceUsername,
-        V_DevicePassword,
-        V_DeviceDescribe,
         FirstInput,
         data,
         // originData,

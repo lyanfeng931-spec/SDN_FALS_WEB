@@ -1243,7 +1243,6 @@ export const AficationStore = defineStore('ANotfication', {
     {
       NotConfigchecked: '',
       NotConfigSY: '',
-      NotConfigVideo: '',
       NotConfigCC: '',
       NotConfigAL: '',
     }
@@ -1254,7 +1253,6 @@ export const AficationStore = defineStore('ANotfication', {
       State.push(
         this.NotConfigchecked,
         this.NotConfigSY,
-        this.NotConfigVideo,
       )
       return State
     },
@@ -1271,7 +1269,6 @@ export const AficationStore = defineStore('ANotfication', {
     setAlarmState(info) {
       this.NotConfigchecked = info[0]
       this.NotConfigSY = info[1]
-      this.NotConfigVideo = info[2]
     },
     setAlarmglobalconfig(config) {
       this.NotConfigCC = config[0]

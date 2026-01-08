@@ -249,21 +249,6 @@ export default defineComponent({
         minWidth: 100,
         maxWidth: 300,
       },
-      {
-        title: '是否有视频',
-        dataIndex: 'ISvideo',
-        width: 140,
-        align: 'center',
-        ellipsis: true,
-        resizable: true,
-        sorter: {
-          compare: (a, b) => a.ISvideo.localeCompare(b.ISvideo),
-        },
-        sortDirections: ['descend', 'ascend', 'descend'],
-
-        minWidth: 100,
-        maxWidth: 300,
-      },
     ])
     const paginationD = ref({
       current: 1,
@@ -439,17 +424,16 @@ export default defineComponent({
         maxWidth: 300,
       },
       {
-        title: '是否有视频',
-        dataIndex: 'ISvideo',
+        title: '告警原因',
+        dataIndex: 'QuantityAlarmReason',
         width: 140,
         align: 'center',
         ellipsis: true,
         resizable: true,
         sorter: {
-          compare: (a, b) => a.ISvideo.localeCompare(b.ISvideo),
+          compare: (a, b) => a.QuantityAlarmReason.localeCompare(b.QuantityAlarmReason),
         },
         sortDirections: ['descend', 'ascend', 'descend'],
-
         minWidth: 100,
         maxWidth: 300,
       },
@@ -624,22 +608,6 @@ export default defineComponent({
           compare: (a, b) => a.QuantityAlarmAckInfo.localeCompare(b.QuantityAlarmAckInfo),
         },
         sortDirections: ['descend', 'ascend', 'descend'],
-
-        minWidth: 100,
-        maxWidth: 300,
-      },
-      {
-        title: '是否有视频',
-        dataIndex: 'ISvideo',
-        width: 140,
-        align: 'center',
-        ellipsis: true,
-        resizable: true,
-        sorter: {
-          compare: (a, b) => a.ISvideo.localeCompare(b.ISvideo),
-        },
-        sortDirections: ['descend', 'ascend', 'descend'],
-
         minWidth: 100,
         maxWidth: 300,
       },
@@ -811,7 +779,6 @@ export default defineComponent({
                   QuantityAlertLevel: AlarmMap[CurerrentQ.AlertLevel],
                   QuantityOldStateString: HisdataInfos[i].QuantityOldStateString,
                   QuantityOldAlarmTime: DelMilliseconds(HisdataInfos[i].QuantityOldAlarmTime),
-                  ISvideo: '无',
                 })
               }
             }
@@ -929,7 +896,6 @@ export default defineComponent({
 
         for (let i = 0; i < HisTableData.value.length; i++) {
           const {
-            ISvideo,
             QuantityOldStateString,
             QuantityOldValueString,
             QuantityDuration,
@@ -959,7 +925,6 @@ export default defineComponent({
               QuantityAlarmAckFlag,
               QuantityAlarmAckTime,
               QuantityAlarmAckInfo,
-              ISvideo,
             },
           )
           if (i == HisTableData.value.length - 1) {
@@ -1243,7 +1208,6 @@ export default defineComponent({
       <a-button type="primary" @click="scclick()">
         输出到EXCEL
       </a-button>
-      <!-- <a-button type="primary" :disabled="ISVideoClick">视频</a-button> -->
     </template>
   </BasicModal>
   <HisAlarmInfo :Record_data="Record_data" @register="registerHisAlarmInfo" />

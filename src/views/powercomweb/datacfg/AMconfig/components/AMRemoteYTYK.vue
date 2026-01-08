@@ -203,7 +203,6 @@
             // setTimeout(() => {
             //   getQuantityInfo(FinallTreeInfo.value)
             // }, 5000);
-            emit('showVideo')
             closeModal()
           }).catch((err)=>{
             ErrorHandle(err)

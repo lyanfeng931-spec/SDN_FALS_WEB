@@ -245,7 +245,6 @@ async function GetEuserApplicationInfo() {
     ErrorHandle(err)
   }
 }
-}
 async function GetEpolicyApplicationInfo() {
   try {
     const { result } = await getEpolicyfApplicationInfo()

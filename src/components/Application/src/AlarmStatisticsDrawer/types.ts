@@ -11,7 +11,6 @@ export interface RowVO {
   QuantityAlarmAckInfo: string
   QuantityAlarmAckTime: string
   QuantityValueString: string
-  HasAlarmVideo: string
   TreeNodeBaseInfos: { TreeNodeName: string, TreeNodeID: string, TreeNodeType: string }[]
 }
 

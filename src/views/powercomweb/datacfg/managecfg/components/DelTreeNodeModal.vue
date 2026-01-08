@@ -23,7 +23,6 @@ export default defineComponent({
         loading.value = true
         setModalProps({ loading: true, confirmLoading: true })
         const CurrentTreeNode = datacfgInstance.getCurrentTreeNode
-        PDnodeType(CurrentTreeNode)
         loading.value = false
         if (CurrentTreeNode) {
           GroupID.value = CurrentTreeNode.GroupID
@@ -61,16 +60,16 @@ export default defineComponent({
         DataSetID: DataSetID.value,
         TreeNodeID: TreeNodeID.value,
       }
+      TreeMenuRouteStore.DelTreeNode(treenodeinfo)
+        .then(() => {
+          message.success({ content: '删除成功', key: '1' })
+          closeModal()
+          emit('DelTNode')
+        })
+        .catch((err) => {
+          ErrorHandle(err)
+        })
     }
-    let ZDY_Select = ''
-    function PDnodeType(TreeNode) {
-      if (TreeNode.TreeNodeType == 'ntDevice' && TreeNode.TreeNodeDisplayType == 'dtCustom') {
-        if (TreeNode.TreeNodeDisplayTypeData.CustomType == 'OlineVideo') {
-          ZDY_Select = 'OlineVideo'
-        }
-      }
-    }
-
     return {
       register,
       loading,

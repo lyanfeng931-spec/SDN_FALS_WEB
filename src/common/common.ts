@@ -308,13 +308,7 @@ export function autoFontSize1(ref) {
   let newFontSize = Math.round(width / 20) // 根据容器宽度计算新的字体大小
   return newFontSize // 返回新的字体大小
 }
-// 视频设备
-export const VideoType = {
-  HikVisionDevice: '海康设备',
-}
-export const VideoType1 = {
-  海康设备: 'HikVisionDevice',
-}
+
 // 设备类型定义
 export const DeviceTypeMap = {
   700: '整流电源',
@@ -334,7 +328,6 @@ export const DeviceTypeMap = {
   714: '蓄电池单体',
   715: '其他电源模块',
   800: '空调',
-  801: '视频',
   802: '核容',
   803: '环境',
   0: '其他',
@@ -357,7 +350,6 @@ export const MangeDeviceType = [
   { value: '714', label: '714|蓄电池单体' },
   { value: '715', label: '715|其他电源模块' },
   { value: '800', label: '800|空调' },
-  { value: '801', label: '801|视频' },
   { value: '802', label: '802|核容' },
   { value: '803', label: '803|环境' },
   { value: '0', label: '其他' },

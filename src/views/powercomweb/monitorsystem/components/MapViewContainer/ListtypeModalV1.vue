@@ -270,7 +270,6 @@ SjKeysl.$onAction(({ name, args }) => {
   }
 })
 onMounted(() => {
-  SerchVideo()
   nextTick(() => {
     if (props.nodeInfo.TreeNodeType === 'ntDevice') {
       if (
@@ -376,40 +375,12 @@ function GetNodeStates() {
   }
   //},1000)
 }
-//查找子节点是否存在 视频设备 并且 记录视频设备信息
-const recordVideo = ref([]) as any
-const ListDiv2 = ref('ListDiv22') as any
-function SerchVideo() {
-  recordVideo.value = []
-  let NodeInfo = props.nodeInfo
-  if (NodeInfo.ChildTreeNodeExInfos != undefined) {
-    for (let i = 0; i < NodeInfo.ChildTreeNodeExInfos.length; i++) {
-      if (
-        NodeInfo.ChildTreeNodeExInfos[i].TreeNodeType == 'ntDevice' &&
-        NodeInfo.ChildTreeNodeExInfos[i].TreeNodeDisplayType == 'dtCustom'
-      ) {
-        if (
-          NodeInfo.ChildTreeNodeExInfos[i].TreeNodeDisplayTypeData.CustomType == 'OlineVideo'
-        ) {
-          recordVideo.value.push(NodeInfo.ChildTreeNodeExInfos[i])
-        }
-      }
-      if (recordVideo.value.length > 0) {
-        ListDiv2.value = 'ListDiv2'
-      } else {
-        ListDiv2.value = 'ListDiv22'
-      }
-    }
-  }
-}
 function handleTabClick(tab) {
   activeKey.value = tab
 }
 function handleTabClicklist(tab) {
   activeKeyList.value = tab
 }
-//视频配置
-function OpenVideoCfg() { }
 let HisTreeID = '' as any
 function GoPage() {
   let INFO = {
@@ -704,7 +675,7 @@ const systemStore = useSystemStore()
         </a-tooltip>
       </button>
     </div>
-    <div :class="ListDiv2" :style="minWidth">
+    <div :style="minWidth">
       <!-- 节点类型为device -->
       <div style="width: 100%; height: 100%" class="DefaultTable" v-if="showType == 'device'">
         <div style="
@@ -910,8 +881,7 @@ const systemStore = useSystemStore()
         </div>
       </div>
     </div>
-    <!-- 没有视频设备  -->
-    <div :class="ListDiv2" v-show="activeKey == '1'" :style="minWidth">
+    <div :style="minWidth">
       <!-- 节点类型为device -->
       <div style="width: 100%; height: 100%" class="DefaultTable" v-if="showType == 'device'">
         <div style="
@@ -1115,9 +1085,6 @@ const systemStore = useSystemStore()
         </div>
       </div>
     </div>
-    <div :class="ListDiv2" v-show="activeKey == '2'">
-      <ListCamera :recordVideo="recordVideo" />
-    </div>
     <AMhistroyCurve @register="registerAMhistroyCurve" :HStationName="HStationName" :HQuantityid="HQuantityid" />
     <AMhistroyAlarmInfos @register="registerAMhisAlarmInfos" :HAlarmInfo="HAlarmInfo" />
     <AMHisQuantityShieldInfos @register="registerAMHisQuantityShieldInfos" :HAlarmInfo="HAlarmInfo"
@@ -1182,19 +1149,5 @@ const systemStore = useSystemStore()
   height: 5%;
   /* height: 5.5%; */
   background-color: #0a264c;
-}
-
-.ListDiv2 {
-  width: 100%;
-  height: 94.5%;
-  background-color: #0a264c;
-  cursor: pointer;
-}
-
-.ListDiv22 {
-  width: 100%;
-  height: 100%;
-  background-color: #0a264c;
-  cursor: pointer;
 }
 </style>

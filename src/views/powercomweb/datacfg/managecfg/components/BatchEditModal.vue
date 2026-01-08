@@ -202,12 +202,6 @@ const schemas: FormSchema[] = [
     colProps,
     ifShow: ({ values }) => isType701(values),
   },
-  {
-    field: 'TreeNodeResData.TreeOlineVideoData.V_ViedeoID',
-    component: 'Input',
-    label: '',
-    ifShow: false,
-  },
 ]
 
 const tabsFormSchema = ref<TabsFormType[]>([])
