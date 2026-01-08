@@ -6,7 +6,6 @@
   import { message, Modal } from 'ant-design-vue';
   import type { TableColumnsType } from 'ant-design-vue';
   import {DelMilliseconds, ErrorHandle}  from '@/common/common'
-  import {useEcameraStore} from '@/store/modules/VideoCfgStore'
   import { datacfgStore } from '@/views/powercomweb/datacfg/components/datacfg';
   import { getTreeMenuRouteStore } from '@/store/modules/treeMenuRoute';
   import { v4 as uuidv4 } from 'uuid';
@@ -21,7 +20,6 @@
       const SelectDeoption = ref([]) as any;
       let RecordDeoption = ref([]) as any;
       //实例化存储仓库
-      const cameraStore = useEcameraStore()
       const [register, { setModalProps, closeModal }] = useModalInner();
       const amcfgStore = AmcfgStore();
       const TreeMenuRouteStore = getTreeMenuRouteStore();
@@ -419,15 +417,6 @@
           } 
         }).catch((err) => {
           ErrorHandle(err)
-        });
-      }
-      function CountVideoQID(){
-        VideoQID = []
-        let YZDRelateQuantitys = cameraStore.GetYZDRelateQuantitys;
-        YZDRelateQuantitys.forEach(item => {
-          item.CUQuantityRelationInfos.forEach((CUitem)=>{
-            VideoQID.push(CUitem.CUQuantityID)
-          })
         });
       }
       function GetGuanlianID(){

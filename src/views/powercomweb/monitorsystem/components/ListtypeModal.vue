@@ -8,12 +8,10 @@ import { router } from '@/router'
 import { message, Modal } from 'ant-design-vue'
 import AMhistroyAlarmInfos from '@/views/powercomweb/datacfg/AMconfig/components/AMhistroyAlarmInfos.vue'
 import AMhistroyCurve from '@/views/powercomweb/datacfg/AMconfig/components/AMhistroyCurve.vue'
-import ListCamera from '@/views/powercomweb/monitorsystem/components/Manage/Camera/ListCamera.vue'
 import {DeviceTypeMap, ErrorHandle,HanlldeIP} from '@/common/common'
 import ThresholdModal from '@/views/powercomweb/datacfg/AMconfig/components/ThresholdModal.vue'
 import { Icon } from '@/components/Icon'
 import AMRemoteYTYK from '@/views/powercomweb/datacfg/AMconfig/components/AMRemoteYTYK.vue'
-import HistoryAlarmVideo from '@/components/Application/src/HistoryAlarmVideo.vue'
 import AMAckQuantityAlarms from '@/views/powercomweb/datacfg/AMconfig/components/AMAckQuantityAlarms.vue'
 import AMHisQuantityShieldInfos from '@/views/powercomweb/datacfg/AMconfig/components/AMHisQuantityShieldInfos.vue'
 import GetBlockQAInfoModal from '@/views/powercomweb/datacfg/AMconfig/components/GetBlockQAInfoModal.vue'
@@ -27,9 +25,7 @@ export default defineComponent({
   components:{
       AMHisQuantityShieldInfos,
       AMAckQuantityAlarms,
-      HistoryAlarmVideo,
       Icon,
-      ListCamera,
       AMhistroyCurve,
       AMhistroyAlarmInfos,
       ThresholdModal,
@@ -44,14 +40,11 @@ export default defineComponent({
     const [registerMGetBlockQAInfo, { openModal: openModalGetBlockQAInfo }] = useModal();
     const [registerAMHisQuantityShieldInfos, { openModal: openAMHisQuantityShieldInfos }] = useModal();
     const [registerMConfirm, { openModal: openModalConfirm }] = useModal();
-    const [registerHistoryAlarmVideo, { openModal:openAlarmVideo}] = useModal();
     const [registerAMRemoteYTYK, { openModal: openAMRemoteYTYK }] = useModal();
     const [registerComputeMethodInfoModal,{openModal: openComputeMethodInfoModal}] = useModal();
     const [registerQuantityShieldInfosMoadl,{openModal: openQuantityShieldInfosMoadl}] = useModal();
     const [registerCancleShieldModal,{openModal:openCancleShieldModal}] = useModal();
     const showHisAlarm = ref(false)
-    const showlsgjSp = ref(false)
-    const lsgjSpInfo = ref('') as any;
     const shwogjQr = ref(false) as any
     const YKYType = ref('') as any;
     const YTYKInfo =ref(null) as any;
@@ -380,27 +373,7 @@ export default defineComponent({
       //},1000)
       
     }
-    //查找子节点是否存在 视频设备 并且 记录视频设备信息
-    const recordVideo = ref([])as any;
     const ListDiv2 = ref('ListDiv22') as any;
-    function SerchVideo() {
-      recordVideo.value = []
-      let NodeInfo = props.ListInfo;
-      if(NodeInfo.ChildTreeNodeExInfos != undefined){
-        for(let i=0;i<NodeInfo.ChildTreeNodeExInfos.length;i++){
-          if(NodeInfo.ChildTreeNodeExInfos[i].TreeNodeType == 'ntDevice' && NodeInfo.ChildTreeNodeExInfos[i].TreeNodeDisplayType == "dtCustom"){
-            if(NodeInfo.ChildTreeNodeExInfos[i].TreeNodeDisplayTypeData.CustomType == "OlineVideo"){
-            recordVideo.value.push(NodeInfo.ChildTreeNodeExInfos[i])
-            }
-          }
-          if(recordVideo.value.length > 0){
-            ListDiv2.value = "ListDiv2"
-          }else{
-            ListDiv2.value = "ListDiv22"
-          }
-        }
-      }
-    }
     function handleTabClick(tab){
       activeKey.value = tab;
     }
@@ -522,12 +495,6 @@ export default defineComponent({
             YKYType.value = 'YT'
             showHisAlarm.value = true
           }
-          if(record.ISVideo === "有"){
-            lsgjSpInfo.value = record
-            showlsgjSp.value = false
-          }else{
-            showlsgjSp.value = true
-          }
           if(record.QuantityValid){
             if(record.NodeState.indexOf("正常") == -1){//告警
               if(record.NodeState == '屏蔽' || record.NodeState.includes('已确认')){
@@ -646,11 +613,6 @@ export default defineComponent({
     function Upadtedata3(){
       TreeMenuRouteStore.setReshQuantityInfosFormIDs()
     }
-    function lsgjSpclick(){
-      setTimeout(()=>{
-        openAlarmVideo(true)
-      },200)
-    }
     function qrsyclick(){
       AckInfo.value = RecordQ_Data.value
       setTimeout(()=>{
@@ -695,9 +657,6 @@ export default defineComponent({
       qrsyclick,
       registerMConfirm,
       registerHistoryAlarmVideo,
-      lsgjSpclick,
-      lsgjSpInfo,
-      showlsgjSp,
       infotitle,
       EnterNext,
       recordVideo,
@@ -763,15 +722,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ListDiv1" v-if="recordVideo.length > 0">
-    <a-tabs v-model:activeKey="activeKey" @tabClick="handleTabClick">
-      <a-tab-pane key="1" tab="设备列表" v-if="showType == ''"></a-tab-pane>
-      <a-tab-pane key="2" tab="视频设备"></a-tab-pane>
-      <a-tab-pane key="3" tab="量列表"></a-tab-pane>
-    </a-tabs>
-  </div>
-  <!-- 有视频设备的情况 v-show="activeKey == '1'"-->
-  <div :class="ListDiv2"  :style="minWidth" v-if="recordVideo.length > 0 && activeKey != '2'">
+  <div :class="ListDiv2" :style="minWidth">
     <!-- 节点类型为device -->
     <div  style="width:100%;" class="DefaultTable" v-if="showType == 'device'">
       <div style="color:yellow;width:100%;text-align:center;font-size:18px;height: 28px;">
@@ -826,9 +777,6 @@ export default defineComponent({
                   <a-menu-item  @click="HistoryShieldInfos()" :disabled="RecordQ_Data.QuantityTypeString == '遥控' || RecordQ_Data.QuantityTypeString == '遥调'"><template #icon>
                     <Icon  icon="历史告警|svg"/>
                   </template>历史屏蔽量</a-menu-item>
-                  <a-menu-item key="7" @click="lsgjSpclick()" :disabled="showlsgjSp"><template #icon>
-                    <Icon  icon="告警视频|svg" />
-                  </template>历史告警视频</a-menu-item>
                   <a-menu-item @click="historyline" v-if="IShowMenu" :disabled="menuHline" ><template #icon>
                       <Icon  icon="历史曲线|svg"/>
                   </template>历史曲线</a-menu-item>
@@ -944,9 +892,6 @@ export default defineComponent({
                     <a-menu-item  @click="HistoryShieldInfos()" :disabled="RecordQ_Data.QuantityTypeString == '遥控' || RecordQ_Data.QuantityTypeString == '遥调'">
                      <template #icon> <Icon  icon="历史告警|svg"/>
                     </template>历史屏蔽量</a-menu-item>
-                    <a-menu-item key="7" @click="lsgjSpclick()" :disabled="showlsgjSp"><template #icon>
-                     <Icon  icon="告警视频|svg" />
-                   </template>历史告警视频</a-menu-item>
                     <a-menu-item @click="historyline" v-if="IShowMenu" :disabled="menuHline" ><template #icon>
                       <Icon  icon="历史曲线|svg"/>
                     </template>历史曲线</a-menu-item>
@@ -988,7 +933,7 @@ export default defineComponent({
     </div>
   </div>
   <!-- 没有视频设备  -->
-  <div :class="ListDiv2" v-show="activeKey == '1'" :style="minWidth" v-else>
+  <div :class="ListDiv2" v-show="activeKey == '1'" :style="minWidth">
     <!-- 节点类型为device -->
     <div  style="width:100%;;" class="DefaultTable" v-if="showType == 'device'">
       <div style="color:yellow;width:100%;text-align:center;font-size:18px;height: 4%;">
@@ -1042,9 +987,6 @@ export default defineComponent({
                   <a-menu-item  @click="HistoryShieldInfos()" :disabled="RecordQ_Data.QuantityTypeString == '遥控' || RecordQ_Data.QuantityTypeString == '遥调'"><template #icon>
                     <Icon  icon="历史告警|svg"/>
                   </template>历史屏蔽量</a-menu-item>
-                  <a-menu-item key="7" @click="lsgjSpclick()" :disabled="showlsgjSp"><template #icon>
-                    <Icon  icon="告警视频|svg" />
-                  </template>历史告警视频</a-menu-item>
                   <a-menu-item @click="historyline" v-if="IShowMenu" :disabled="menuHline" ><template #icon>
                       <Icon  icon="历史曲线|svg"/>
                     </template>历史曲线</a-menu-item>
@@ -1167,9 +1109,6 @@ export default defineComponent({
                     <a-menu-item  @click="HistoryShieldInfos()" :disabled="RecordQ_Data.QuantityTypeString == '遥控' || RecordQ_Data.QuantityTypeString == '遥调'"><template #icon>
                     <Icon  icon="历史告警|svg"/>
                     </template>历史屏蔽量</a-menu-item>
-                    <a-menu-item key="7" @click="lsgjSpclick()" :disabled="showlsgjSp"><template #icon>
-                     <Icon  icon="告警视频|svg" />
-                    </template>历史告警视频</a-menu-item>
                     <a-menu-item @click="historyline" v-if="IShowMenu" :disabled="menuHline" ><template #icon>
                       <Icon  icon="历史曲线|svg"/>
                     </template>历史曲线</a-menu-item>
@@ -1230,12 +1169,10 @@ export default defineComponent({
   <QuantityShieldInfosMoadl @register="registerQuantityShieldInfosMoadl" :AckInfo="AckInfo" :ShielTitle="ShielTitle" @Upadtedata3="Upadtedata3"></QuantityShieldInfosMoadl> 
   <CancleShieldModal @register="registerCancleShieldModal"  @Upadtedata3="Upadtedata3"></CancleShieldModal>
   <AMRemoteYTYK
-    @register="registerAMRemoteYTYK"
     :YTYKInfo="YTYKInfo"
     :YKYType="YKYType"
     @Upadtedata3="Upadtedata3"
   ></AMRemoteYTYK>
-  <HistoryAlarmVideo @register="registerHistoryAlarmVideo" :lsgjSpInfo="lsgjSpInfo"></HistoryAlarmVideo>
   <AMAckQuantityAlarms @register="registerMConfirm" :AckInfo="AckInfo" @UpdateTable="Upadtedata3"/>
   <GetBlockQAInfoModal @register="registerMGetBlockQAInfo" :JKSJ_Data="JKSJ_Data"/>
   <!-- </div> -->

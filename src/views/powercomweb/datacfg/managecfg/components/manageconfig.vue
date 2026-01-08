@@ -13,9 +13,6 @@ import { datacfgStore } from '@/views/powercomweb/datacfg/components/datacfg'
 import { message, TableColumnsType } from 'ant-design-vue'
 import { AmcfgStore } from '@/store/modules/amconfigStore'
 import { SjKey } from '@/components/Application/src/AlarmDistribution'
-import HKVideoCfg from './HKVideo/HKVideoCfg.vue'
-import PTZPreatData from './HKVideo/PTZPreatData.vue'
-import { useEcameraStore } from '@/store/modules/VideoCfgStore'
 import { router } from '@/router'
 import ThresholdModal from '@/views/powercomweb/datacfg/AMconfig/components/ThresholdModal.vue'
 import { Icon } from '@/components/Icon'
@@ -116,25 +113,6 @@ const NodeactiveKey = ref('节点信息') as any
 const ISLedgercfg = ref(true)
 const TreeNode = ref('') as any
 
-//控制页面显示变量
-const ISHKVideoCfg = ref(false)
-const cameraStore = useEcameraStore()
-//监听 同时右侧界面显示对应设备信息
-cameraStore
-  .getCameraDeviceInfos()
-  .then((res) => {
-    cameraStore.setCameraDeviceInfos(res?.result)
-  })
-  .catch((err) => {
-    ErrorHandle(err)
-  })
-cameraStore.$onAction(({ name, args }) => {
-  if (name == 'setCameraDeviceInfos') {
-    setTimeout(() => {
-      getCurrentVideoDevice()
-    }, 100)
-  }
-})
 //视频设备数据定义
 const RecordVideoDeviceInfo = ref(null) as any
 
@@ -1066,9 +1044,6 @@ function getQInfo(DataSetID, treenodeid) {
       dataremotecontrolQ.value = []
       dataremotetuneQ.value = []
       dataunknownQ.value = []
-      if (ISHKVideoCfg.value == true) {
-        activeKey.value = '6'
-      }
       datacfgInstance.createdataRelationalQinfo(dataRelationalQ.value)
     }
   })
@@ -1380,84 +1355,10 @@ datacfgInstance.$onAction(({ name, args }) => {
 function PageShow(node) {
   RecordCurrentNode.value = node
   RecordVideoDeviceInfo.value = null
-  if (node && DeviceTypeMap[node.TreeNodeResData?.EpolicyResourceinfo?.DeviceType] == '视频') {
-    //页面展示视频
-    ISHKVideoCfg.value = true
-    GetVideoDevice()
-  } else {
-    ISHKVideoCfg.value = false
-  }
-}
-//视频设备获取
-function GetVideoDevice() {
-  //判断 视频设备存储是否为空为空 就请求
-  if (cameraStore.GetCameraDeviceInfos.length === 0) {
-    cameraStore
-      .getCameraDeviceInfos()
-      .then((res) => {
-        cameraStore.setCameraDeviceInfos(res?.result)
-        message.success({ content: '视频设备获取成功', key: '1' })
-      })
-      .catch((err) => {
-        ErrorHandle(err)
-        //message.error({ content: ((err as any).message == "")?"视频设备获取失败":(err as any).message, key: '1' });
-      })
-  } else {
-    getCurrentVideoDevice()
-  }
-}
-//获取对应视频设备的信息
-function getCurrentVideoDevice() {
-  RecordVideoDeviceInfo.value = null
-  if (RecordCurrentNode.value != null) {
-    if (RecordCurrentNode.value.TreeNodeResData?.TreeOlineVideoData != undefined) {
-      let CameraDeviceInfos = cameraStore.GetCameraDeviceInfos as any
-      for (let i = 0; i < CameraDeviceInfos.length; i++) {
-        if (CameraDeviceInfos[i].DeviceID == RecordCurrentNode.value.TreeNodeResData.TreeOlineVideoData.V_ViedeoID) {
-          RecordVideoDeviceInfo.value = CameraDeviceInfos[i]
-          if (
-            RecordVideoDeviceInfo.value.DeviceChannelInfos != undefined &&
-            RecordVideoDeviceInfo.value.DeviceChannelInfos.length > 0
-          ) {
-            CloseTimer()
-          }
-          break
-        }
-      }
-    }
-  }
-}
-//删除摄像设备隐藏当前界面
-function DelVideo() {
-  ISHKVideoCfg.value = false
-  activeKey.value = ''
 }
 function DelTNode() {
   IsDelNode.value = false
   localStorage.removeItem('MangeTreeNodeID')
-}
-//获取视频设备运行状态
-let getCameraTimer = null as any
-function DeviceState(data) {
-  let CameraDeviceInfos = cameraStore.GetCameraDeviceInfos as any
-  for (let i = 0; i < CameraDeviceInfos.length; i++) {
-    if (CameraDeviceInfos[i].DeviceID == RecordCurrentNode.value.TreeNodeResData.TreeOlineVideoData.V_ViedeoID) {
-      getCameraTimer = setInterval(() => {
-        cameraStore
-          .getCameraDeviceInfos()
-          .then((res) => {
-            cameraStore.setCameraDeviceInfos(res?.result)
-          })
-          .catch((err) => {
-            ErrorHandle(err)
-          })
-      }, 2000)
-      break
-    }
-  }
-}
-function CloseTimer() {
-  clearInterval(getCameraTimer)
 }
 function handleTabClick(tab) {
   pagination2.value.current = 1
@@ -1511,15 +1412,6 @@ function GoNewPage(type) {
     }
   } else {
     let path = '/monitorsystem/N' + Record_node.TreeNodeID.replace(/@/g, 'r') + 'S'
-    router.push(path)
-  }
-}
-function GoTreeNewPage(type) {
-  if (ISHKVideoCfg.value) {
-    let path = '/datacfg/videocfg'
-    router.push(path)
-  } else {
-    let path = '/datacfg/aMconfig'
     router.push(path)
   }
 }
@@ -1943,7 +1835,7 @@ function updatePageSize(size: number, pagination: typeof pagination1.value) {
                   </template>
                   删除节点
                 </a-menu-item>
-                <a-menu-item key="5" @click="RelationalQuantity()" :disabled="ISHKVideoCfg"
+                <a-menu-item key="5" @click="RelationalQuantity()"
                   ><template #icon>
                     <Icon icon="关联采集量|svg" />
                   </template>
@@ -1955,10 +1847,7 @@ function updatePageSize(size: number, pagination: typeof pagination1.value) {
                   </template>
                   跳转监控数据
                 </a-menu-item>
-                <a-menu-item @click="GoTreeNewPage('1')" v-if="ISHKVideoCfg">
-                  <template #icon> <Icon icon="跳转|svg" /> </template>跳转视频管理
-                </a-menu-item>
-                <a-menu-item @click="GoTreeNewPage('1')" v-if="!ISHKVideoCfg">
+                <a-menu-item @click="GoNewPage('')">
                   <template #icon> <Icon icon="跳转|svg" /> </template>跳转采集管理
                 </a-menu-item>
               </a-menu>
@@ -2045,8 +1934,6 @@ function updatePageSize(size: number, pagination: typeof pagination1.value) {
             <a-tab-pane v-if="dataremotecontrolQ.length > 0" key="3" tab="遥控" />
             <a-tab-pane v-if="dataremotetuneQ.length > 0" key="4" tab="遥调" />
             <a-tab-pane v-if="dataunknownQ.length > 0" key="5" tab="未知" />
-            <a-tab-pane v-if="ISHKVideoCfg" key="6" tab="视频设备信息" />
-            <a-tab-pane v-if="ISHKVideoCfg" key="7" tab="视频关联量信息" />
           </a-tabs>
         </div>
         <div style="width: 99.6%; height: calc(100% - 46px)">

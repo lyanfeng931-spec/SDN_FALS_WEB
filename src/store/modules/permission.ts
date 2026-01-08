@@ -190,12 +190,6 @@ export const usePermissionStore = defineStore('permission', {
           }).catch((error) => {
             console.error('Error fetching config:', error)
           })
-          let IsUseVideo = false as any
-          GetConfig('IsUseVideo').then((configValue) => {
-            IsUseVideo = configValue
-          }).catch((error) => {
-            console.error('Error fetching config:', error)
-          })
           routes = filter(asyncRoutes, routeFilter)
           routes = routes.filter(routeFilter)
 
@@ -229,23 +223,12 @@ export const usePermissionStore = defineStore('permission', {
               // routes[i].children?.push(routeAmcList[0].children[0])
               routes[i].children?.unshift(routeAmcList[0].children[0]) // 子路由不能用orderNo指定顺序，因此手动插入到第1个位置
             }
-            // 是否显示1策略、2视频页面
+            // 是否显示策略页面
             if (!IsUseEpolicy) {
               if (routes[i].name === 'Datacfg') {
                 const node = (routes[i] as any).children
                 for (let k = 0; k < node?.length; k++) {
                   if (node[k].name === 'epolicycfg') {
-                    node[k].meta.hideMenu = true
-                    break
-                  }
-                }
-              }
-            }
-            if (!IsUseVideo) {
-              if (routes[i].name === 'Datacfg') {
-                const node = (routes[i] as any).children
-                for (let k = 0; k < node?.length; k++) {
-                  if (node[k].name === 'videocfg') {
                     node[k].meta.hideMenu = true
                     break
                   }

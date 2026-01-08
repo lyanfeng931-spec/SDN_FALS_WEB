@@ -5,7 +5,6 @@ import { Input, message } from 'ant-design-vue'
 import type { SelectProps } from 'ant-design-vue'
 import { datacfgStore } from '@/views/powercomweb/datacfg/components/datacfg'
 import { getTreeMenuRouteStore } from '@/store/modules/treeMenuRoute'
-import { useEcameraStore } from '@/store/modules/VideoCfgStore'
 import {
   DeviceTypeMap,
   ErrorHandle,
@@ -33,7 +32,6 @@ export default defineComponent({
     const VideoDeviceOption = ref([]) as any
     const FirstInput = ref(null) as any
     let RecordDeviceType = '' as any
-    const cameraStore = useEcameraStore()
     const TreeMenuRouteStore = getTreeMenuRouteStore()
     const [register, { beforeCloseModal, closeModal }] = useModalInner()
     const datacfgInstance = datacfgStore()
@@ -649,31 +647,7 @@ export default defineComponent({
       (data) => {
         if (data[0] && data[0].ZYValue && data[0].ZYValue == '801') {
           let CloneTree = flattenTree(cloneDeep(TreeMenuRouteStore.getMengageTreeNodeInfos)) || []
-          CloneTree =
-            CloneTree.filter((item) => item?.TreeNodeResData?.TreeOlineVideoData?.V_ViedeoID) ||
-            [] //过滤出来视频设备
-          let CameraDeviceInfos = cameraStore.GetCameraDeviceInfos as any
           VideoDeviceOption.value = []
-          let CameraIDmap = CloneTree.map(
-            (item) => item?.TreeNodeResData?.TreeOlineVideoData?.V_ViedeoID
-          ).filter((it) => it != v_DeviceID.value) //过滤出其他已使用的设备ID
-          for (let i = 0; i < CameraDeviceInfos.length; i++) {
-            if (!CameraIDmap.includes(CameraDeviceInfos[i].DeviceID)) {
-              VideoDeviceOption.value.push({
-                value: CameraDeviceInfos[i].DeviceID,
-                label: CameraDeviceInfos[i].DeviceName,
-              })
-            }
-            if (i == CameraDeviceInfos.length - 1) {
-              //可能当前视频设备已经被删除 置空v_DeviceID.value
-              let VideoDeviceID = VideoDeviceOption.value.map((item) => item.value)
-              if (!VideoDeviceID.includes(v_DeviceID.value)) {
-                v_DeviceID.value = ''
-                ISdeleteVideo = true
-                // EditTree()
-              }
-            }
-          }
         }
       },
       { deep: true }

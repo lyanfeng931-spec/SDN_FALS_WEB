@@ -7,12 +7,10 @@ import { useModal } from '@/components/Modal'
 import { router } from '@/router'
 import AMhistroyAlarmInfos from '@/views/powercomweb/datacfg/AMconfig/components/AMhistroyAlarmInfos.vue'
 import AMhistroyCurve from '@/views/powercomweb/datacfg/AMconfig/components/AMhistroyCurve.vue'
-import ListCamera from '@/views/powercomweb/monitorsystem/components/Manage/Camera/ListCamera.vue'
 import { ErrorHandle, HanlldeIP } from '@/common/common'
 import ThresholdModal from '@/views/powercomweb/datacfg/AMconfig/components/ThresholdModal.vue'
 import { Icon } from '@/components/Icon'
 import AMRemoteYTYK from '@/views/powercomweb/datacfg/AMconfig/components/AMRemoteYTYK.vue'
-import HistoryAlarmVideo from '@/components/Application/src/HistoryAlarmVideo.vue'
 import AMAckQuantityAlarms from '@/views/powercomweb/datacfg/AMconfig/components/AMAckQuantityAlarms.vue'
 import AMHisQuantityShieldInfos from '@/views/powercomweb/datacfg/AMconfig/components/AMHisQuantityShieldInfos.vue'
 import GetBlockQAInfoModal from '@/views/powercomweb/datacfg/AMconfig/components/GetBlockQAInfoModal.vue'
@@ -31,14 +29,11 @@ const ShielTitle = ref('量屏蔽')
 const [registerMGetBlockQAInfo, { openModal: openModalGetBlockQAInfo }] = useModal()
 const [registerAMHisQuantityShieldInfos, { openModal: openAMHisQuantityShieldInfos }] = useModal()
 const [registerMConfirm, { openModal: openModalConfirm }] = useModal()
-const [registerHistoryAlarmVideo, { openModal: openAlarmVideo }] = useModal()
 const [registerAMRemoteYTYK, { openModal: openAMRemoteYTYK }] = useModal()
 const [registerComputeMethodInfoModal, { openModal: openComputeMethodInfoModal }] = useModal()
 const [registerQuantityShieldInfosMoadl, { openModal: openQuantityShieldInfosMoadl }] = useModal()
 const [registerCancleShieldModal, { openModal: openCancleShieldModal }] = useModal()
 const showHisAlarm = ref(false)
-const showlsgjSp = ref(false)
-const lsgjSpInfo = ref('') as any
 const shwogjQr = ref(false) as any
 const YKYType = ref('') as any
 const YTYKInfo = ref(null) as any
@@ -533,12 +528,6 @@ const rightClick = computed(() => (record) => {
         YKYType.value = 'YT'
         showHisAlarm.value = true
       }
-      if (record.ISVideo === '有') {
-        lsgjSpInfo.value = record
-        showlsgjSp.value = false
-      } else {
-        showlsgjSp.value = true
-      }
       if (record.QuantityValid) {
         if (record.NodeState.indexOf('正常') == -1) {
           //告警
@@ -673,11 +662,6 @@ function RemoteYTTK(type) {
 function Upadtedata3() {
   TreeMenuRouteStore.setReshQuantityInfosFormIDs()
 }
-function lsgjSpclick() {
-  setTimeout(() => {
-    openAlarmVideo(true)
-  }, 200)
-}
 function qrsyclick() {
   AckInfo.value = RecordQ_Data.value
   setTimeout(() => {
@@ -720,15 +704,7 @@ const systemStore = useSystemStore()
         </a-tooltip>
       </button>
     </div>
-    <div class="ListDiv1" v-if="recordVideo.length > 0">
-      <a-tabs v-model:activeKey="activeKey" @tabClick="handleTabClick">
-        <a-tab-pane key="1" tab="设备列表" v-if="showType == ''" />
-        <a-tab-pane key="2" tab="视频设备" />
-        <a-tab-pane key="3" tab="量列表" />
-      </a-tabs>
-    </div>
-    <!-- 有视频设备的情况 v-show="activeKey == '1'"-->
-    <div :class="ListDiv2" :style="minWidth" v-if="recordVideo.length > 0 && activeKey != '2'">
+    <div :class="ListDiv2" :style="minWidth">
       <!-- 节点类型为device -->
       <div style="width: 100%; height: 100%" class="DefaultTable" v-if="showType == 'device'">
         <div style="
@@ -794,9 +770,6 @@ const systemStore = useSystemStore()
                     "><template #icon>
                       <Icon icon="历史告警|svg" />
                     </template>历史屏蔽量</a-menu-item>
-                  <a-menu-item key="7" @click="lsgjSpclick()" :disabled="showlsgjSp"><template #icon>
-                      <Icon icon="告警视频|svg" />
-                    </template>历史告警视频</a-menu-item>
                   <a-menu-item @click="historyline" v-if="IShowMenu" :disabled="menuHline"><template #icon>
                       <Icon icon="历史曲线|svg" />
                     </template>历史曲线</a-menu-item>
@@ -906,9 +879,6 @@ const systemStore = useSystemStore()
                       <template #icon>
                         <Icon icon="历史告警|svg" />
                       </template>历史屏蔽量</a-menu-item>
-                    <a-menu-item key="7" @click="lsgjSpclick()" :disabled="showlsgjSp"><template #icon>
-                        <Icon icon="告警视频|svg" />
-                      </template>历史告警视频</a-menu-item>
                     <a-menu-item @click="historyline" v-if="IShowMenu" :disabled="menuHline"><template #icon>
                         <Icon icon="历史曲线|svg" />
                       </template>历史曲线</a-menu-item>
@@ -941,7 +911,7 @@ const systemStore = useSystemStore()
       </div>
     </div>
     <!-- 没有视频设备  -->
-    <div :class="ListDiv2" v-show="activeKey == '1'" :style="minWidth" v-else>
+    <div :class="ListDiv2" v-show="activeKey == '1'" :style="minWidth">
       <!-- 节点类型为device -->
       <div style="width: 100%; height: 100%" class="DefaultTable" v-if="showType == 'device'">
         <div style="
@@ -1006,9 +976,6 @@ const systemStore = useSystemStore()
                     "><template #icon>
                       <Icon icon="历史告警|svg" />
                     </template>历史屏蔽量</a-menu-item>
-                  <a-menu-item key="7" @click="lsgjSpclick()" :disabled="showlsgjSp"><template #icon>
-                      <Icon icon="告警视频|svg" />
-                    </template>历史告警视频</a-menu-item>
                   <a-menu-item @click="historyline" v-if="IShowMenu" :disabled="menuHline"><template #icon>
                       <Icon icon="历史曲线|svg" />
                     </template>历史曲线</a-menu-item>
@@ -1117,9 +1084,6 @@ const systemStore = useSystemStore()
                       "><template #icon>
                         <Icon icon="历史告警|svg" />
                       </template>历史屏蔽量</a-menu-item>
-                    <a-menu-item key="7" @click="lsgjSpclick()" :disabled="showlsgjSp"><template #icon>
-                        <Icon icon="告警视频|svg" />
-                      </template>历史告警视频</a-menu-item>
                     <a-menu-item @click="historyline" v-if="IShowMenu" :disabled="menuHline"><template #icon>
                         <Icon icon="历史曲线|svg" />
                       </template>历史曲线</a-menu-item>
@@ -1164,7 +1128,6 @@ const systemStore = useSystemStore()
       @Upadtedata3="Upadtedata3" />
     <CancleShieldModal @register="registerCancleShieldModal" @Upadtedata3="Upadtedata3" />
     <AMRemoteYTYK @register="registerAMRemoteYTYK" :YTYKInfo="YTYKInfo" :YKYType="YKYType" @Upadtedata3="Upadtedata3" />
-    <HistoryAlarmVideo @register="registerHistoryAlarmVideo" :lsgjSpInfo="lsgjSpInfo" />
     <AMAckQuantityAlarms @register="registerMConfirm" :AckInfo="AckInfo" @UpdateTable="Upadtedata3" />
     <GetBlockQAInfoModal @register="registerMGetBlockQAInfo" :JKSJ_Data="JKSJ_Data" />
   </div>

@@ -6,14 +6,12 @@ import type { CountInfo, RowVO } from './types'
 import dayjs from 'dayjs'
 import { computed, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getRelateQuantity } from '@/api/ecamera/ecamera'
 import { getAreaWithAlarm, getInvalidQuantityInfos, getQuantityAlarmCount, getQuantityAlarmInfos, getStationWithAlarm } from '@/api/econf/econf'
 import { TreeNodeStateEnum } from '@/api/sys/system.model'
 import historyIcon from '@/assets/icons/历史告警.svg?raw'
 import curveIcon from '@/assets/icons/历史曲线.svg?raw'
 import blockIcon from '@/assets/icons/告警屏蔽.svg?raw'
 import ackIcon from '@/assets/icons/告警确认.svg?raw'
-import videoIcon from '@/assets/icons/告警视频.svg?raw'
 import goAreaIcon from '@/assets/icons/跳转地区.svg?raw'
 import goRoomIcon from '@/assets/icons/跳转机房.svg?raw'
 import goStatIcon from '@/assets/icons/跳转站点.svg?raw'
@@ -32,7 +30,6 @@ import AMhistroyAlarmInfos from '@/views/powercomweb/datacfg/AMconfig/components
 import AMhistroyCurve from '@/views/powercomweb/datacfg/AMconfig/components/AMhistroyCurve.vue'
 import QuantityShieldInfosModal from '@/views/powercomweb/datacfg/AMconfig/components/QuantityShieldInfosMoadl.vue'
 import HisCalculatedamountAlarm from '@/views/powercomweb/datacfg/EpolicycfgInstances/components/HisCalculatedamountAlarm.vue'
-import HistoryAlarmVideo from '../HistoryAlarmVideo.vue'
 import { formatName } from './shared'
 
 const [registerMConfirm, { openModal: openModal1 }] = useModal()
@@ -41,7 +38,6 @@ const [registerHisAlarmModal, { openModal: openModal3 }] = useModal()
 const [registerHisCalcAlarmModal, { openModal: openModal4 }] = useModal()
 const [registerAMHisQuantityShieldInfos, { openModal: openModal5 }] = useModal()
 const [registerHistoryCurve, { openModal: openModal6 }] = useModal()
-const [registerHistoryAlarmVideo, { openModal: openAlarmVideo }] = useModal()
 
 const originalQuantityStateMap = [
   {
@@ -84,12 +80,6 @@ const route = useRoute()
 const currentTreeNodeId = computed(() => route.path.startsWith('/monitorsystem') ? transformPathToId(route.path) : rootNodeId.value)
 
 const DataSetID = localStorage.getItem('DataSetID')
-
-const quantityIds = ref<string[]>([])
-async function getQuantityIdWithVideo() {
-  const { result } = await getRelateQuantity()
-  quantityIds.value = result.flatMap(item => item.CUQuantityRelationInfos).filter(item => item.AlarmSaveVideo).map(item => item.CUQuantityID)
-}
 
 const param = reactive({
   DataSetID,
@@ -330,7 +320,6 @@ async function handleVisibleChange(state: boolean) {
     filterQuantityStateMap()
     getStations()
     getAreas()
-    getQuantityIdWithVideo()
     handleTabChange('1')
   } else {
     resetState()
@@ -395,12 +384,6 @@ function formatAlarmValue({ row }) {
   return `${row.QuantityAlarmValueString}${row.QuantityUnit}`
 }
 
-function formatAlarmVideo({ row }) {
-  const QuantityAlarmVideo = quantityIds.value.includes(row.QuantityID)
-  row.QuantityAlarmVideo = QuantityAlarmVideo
-  return QuantityAlarmVideo ? '有' : '无'
-}
-
 function handleAreaChange() {
   param.TreeNodeID = null
   getStations()
@@ -454,12 +437,6 @@ function historyCurve(row: RowVO) {
   openModal6()
 }
 
-const hisAlarmVideo = ref()
-function historyAlarmVideo(row: RowVO) {
-  hisAlarmVideo.value = row
-  openAlarmVideo()
-}
-
 const menuConfig = reactive<VxeTablePropTypes.MenuConfig>({
   body: {
     options: [
@@ -470,7 +447,6 @@ const menuConfig = reactive<VxeTablePropTypes.MenuConfig>({
         { code: 'BLOCK_ALL', name: '屏蔽所有量', prefixConfig: getPrefixConfig(blockIcon), action: blockAll },
         { code: 'HIS_ALARM', name: '历史告警', prefixConfig: getPrefixConfig(historyIcon), action: historyAlarm },
         { code: 'HIS_BLOCK', name: '历史屏蔽量', prefixConfig: getPrefixConfig(historyIcon), action: historyBlock },
-        { code: 'HIS_VIDEO', name: '历史告警视频', prefixConfig: getPrefixConfig(videoIcon), action: historyAlarmVideo },
         { code: 'HIS_LINE', name: '历史曲线', prefixConfig: getPrefixConfig(curveIcon), action: historyCurve },
         { code: 'GO_AREA', name: '跳转到地区', prefixConfig: getPrefixConfig(goAreaIcon), action: (row: RowVO) => jump(row, 'ntArea') },
         { code: 'GO_STATION', name: '跳转到站点', prefixConfig: getPrefixConfig(goStatIcon), action: (row: RowVO) => jump(row, 'ntStation') },
@@ -484,9 +460,6 @@ const menuConfig = reactive<VxeTablePropTypes.MenuConfig>({
     options.forEach((list) => {
       list.forEach((item) => {
         item.disabled = false
-        if (item.code === 'HIS_VIDEO') {
-          item.visible = row.QuantityAlarmVideo
-        }
         if (item.code === 'HIS_ALARM') {
           item.visible = !['qtAO', 'qtDO'].includes(row.QuantityType)
         }
@@ -756,7 +729,6 @@ function updatePageSize(size: number) {
           />
           <vxe-column field="name" title="名称" :formatter="formatName" :visible="!isDisabled" show-overflow="ellipsis" />
           <vxe-column field="QuantityAlarmValue" title="告警值" :formatter="formatAlarmValue" width="100" :visible="!isDisabled" />
-          <vxe-column field="QuantityAlarmVideo" title="告警视频" :formatter="formatAlarmVideo" :visible="systemStore.serviceConfig.IsUseVideo && !isDisabled" width="80" />
           <vxe-column field="QuantityAlarmAckTime" title="确认时间" :visible="param.IncludeAck && !isDisabled" width="180" sortable />
           <vxe-column field="QuantityAlarmAckInfo" title="确认信息" :visible="param.IncludeAck && !isDisabled" width="100" show-overflow="ellipsis" />
 
@@ -788,7 +760,6 @@ function updatePageSize(size: number) {
       @register="registerAMHisQuantityShieldInfos"
     />
     <AMhistroyCurve :HStationName="modalTitle" :HQuantityid="HisAlarmInfo" @register="registerHistoryCurve" />
-    <HistoryAlarmVideo :lsgj-sp-info="hisAlarmVideo" @register="registerHistoryAlarmVideo" />
   </div>
 </template>
 

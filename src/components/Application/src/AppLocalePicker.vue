@@ -9,7 +9,6 @@ import { AmcfgStore } from '@/store/modules/amconfigStore'
 import { useSystemStore } from '@/store/modules/system'
 import { getTreeMenuRouteStore } from '@/store/modules/treeMenuRoute'
 import { useUserStore } from '@/store/modules/user'
-import { useEcameraStore } from '@/store/modules/VideoCfgStore'
 import { datacfgStore } from '@/views/powercomweb/datacfg/components/datacfg'
 
 // -----------------------
@@ -160,13 +159,6 @@ onMounted(() => {
 
   if (localStorage.getItem('LoginUserInfo')) {
     getSystemCfg()
-    const { IsUseVideo } = systemStore.serviceConfig
-    setTimeout(() => {
-      if (IsUseVideo) {
-        const cameraStore = useEcameraStore()
-        cameraStore.getRelateQuantitys().catch(ErrorHandle)
-      }
-    }, 500)
   }
 })
 </script>

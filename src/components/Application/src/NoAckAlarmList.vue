@@ -13,7 +13,6 @@ import { useAppStore } from '@/store/modules/app'
 import { AlarmNotficationStore, CurrentAlarmInfoStore } from '@/store/modules/CurrentAlarmInfo'
 import { useSystemStore } from '@/store/modules/system'
 import { getTreeMenuRouteStore } from '@/store/modules/treeMenuRoute'
-import { useEcameraStore } from '@/store/modules/VideoCfgStore'
 import alarmMp3 from './NocAckAlarmComponents/audio/alarm.mp3'
 import broadcastOnImg from './NocAckAlarmComponents/images/broadcast.png'
 import broadcastOffImg from './NocAckAlarmComponents/images/broadcastno.png'
@@ -342,7 +341,6 @@ async function GetData() {
   }
   pagination1.value.current = 1
   // pagination1.value.pageSize = 10
-  getCameraRelateQinfo()
   IsTC = (localStorage.getItem('IsTC') == 'true') ? true : false as any
   IsSY = (localStorage.getItem('IsSY') == 'true') ? true : false as any
   const CurrentTime = new Date().getTime()
@@ -640,30 +638,6 @@ function RadioClick(e) {
 }
 function handleResizeColumn(w, col) {
   col.width = w
-}
-// 监听配置管理视频量关联
-const cameraStore = useEcameraStore()
-let Record_CameraRelateQinfo = [] as any
-function getCameraRelateQinfo() {
-  Record_CameraRelateQinfo = []
-  let YZDRelateQuantitys = cameraStore.GetYZDRelateQuantitys
-  for (let i = 0; i < YZDRelateQuantitys.length; i++) {
-    let { DeviceID, DeviceChannel, PresetIndex } = YZDRelateQuantitys[i].PTZPreset
-    let CUQuantityRelationInfos = YZDRelateQuantitys[i].CUQuantityRelationInfos
-    for (let j = 0; j < CUQuantityRelationInfos.length; j++) {
-      let { CUQuantityID, AlarmGotoPreset, AlarmSaveVideo } = CUQuantityRelationInfos[j]
-      Record_CameraRelateQinfo.push({
-        DeviceID,
-        DeviceChannel,
-        PresetIndex,
-        CUQuantityID,
-        AlarmGotoPreset,
-        AlarmSaveVideo,
-      })
-    }
-
-    // ISOpenAlarmVideo(NotConfigAlarmInfoSeq)
-  }
 }
 // 更改图像
 function UpdateImage() {

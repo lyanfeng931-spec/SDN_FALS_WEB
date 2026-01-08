@@ -4,9 +4,7 @@ import { ref, onMounted, watch, onBeforeUnmount, nextTick } from 'vue'
 import { BasicModal, useModal } from '@/components/Modal';
 import AMRemoteYTYK from '@/views/powercomweb/datacfg/AMconfig/components/AMRemoteYTYK.vue';
 import VerifyModal from './VerifyModal.vue';
-import XgPlayer from '@/components/XGPlayer/xgPlayer.vue';
 import { ErrorHandle } from '@/common/common';
-import { GetLiveVideoUrl } from '@/api/sys/VideoApi/Video';
 
 const props = defineProps(["width", "height", "nodeInfo", "group", 'Qinfo'],)
 
@@ -25,10 +23,10 @@ onMounted(() => {
     CurrentNodeInfo = props.nodeInfo
   })
 })
+
 watch(
   () => [props.width, props.height],
   ([newWidth, newHeight]) => {
-
     if (newWidth != undefined && newHeight != undefined) {
       Width.value = newWidth.indexOf('%') !== -1 ? newWidth : `${newWidth}px`
       Height.value = newHeight.indexOf('%') !== -1 ? newHeight : `${newHeight}px`
@@ -46,8 +44,8 @@ function HRKZ(e) {
   } else {
     message.info({ content: '未找到该遥控量，无法设置', key: "1" })
   }
-
 }
+
 function GetYkinfo(data, group, e) {
   const isBattery = props.nodeInfo.TreeNodeResData?.EpolicyResourceinfo?.DeviceType === '802'
 
@@ -96,41 +94,6 @@ function GetYkinfo(data, group, e) {
     }
   }
 }
-const [registerPlayerModal, { openModal: openPlayerModal, closeModal: closePlayerModal }] = useModal()
-const showVideo = ref(false)
-const videoDeviceID = ref('')
-const videoDeviceChannel = ref(0)
-const videoUrl = ref('')
-async function openVideo() {
-  if (videoUrl.value) {
-    openPlayerModal()
-    showVideo.value = true
-    return
-  }
-  videoDeviceID.value = props.nodeInfo.ChildTreeNodeExInfos[props.group - 1].TreeNodeResData.EpolicyResourceinfo['视频设备ID']
-  if (!videoDeviceID.value) {
-    message.info('未配置视频设备ID')
-    return
-  }
-  videoDeviceChannel.value = props.nodeInfo.ChildTreeNodeExInfos[props.group - 1].TreeNodeResData.EpolicyResourceinfo['视频设备通道']
-  if (!videoDeviceID.value) {
-    message.info('视频设备通道')
-    return
-  }
-  try {
-    const { result } = await GetLiveVideoUrl({ CUQuantityID: '', DeviceChannel: Number(videoDeviceChannel.value), DeviceID: videoDeviceID.value })
-    videoUrl.value = result.MainLiveVideoRtmpUrl
-    openPlayerModal()
-    showVideo.value = true
-  } catch (err) {
-    ErrorHandle(err)
-  }
-}
-
-function closeVideo() {
-  closePlayerModal()
-  showVideo.value = false
-}
 </script>
 
 <template>
@@ -149,7 +112,6 @@ function closeVideo() {
       </div>
       <div class="chartdiv">
         <span />
-
         <img @click="HRKZ(2)" src="../images/controlR.svg" style="width:50%;height:auto;" alt="内阻测试按钮">
         <div @click="HRKZ(2)">内阻测试</div>
         <span />
@@ -161,26 +123,9 @@ function closeVideo() {
         <span />
       </div>
     </div>
-    <div class="text-center">
-      <a-button type="primary" @click="showVideo ? closeVideo() : openVideo()">{{ showVideo ? '关闭视频' : '打开视频' }}</a-button>
-    </div>
   </div>
-  <AMRemoteYTYK @register="registerAMRemoteYTYK" :YTYKInfo="YTYKInfo" :node-info="nodeInfo" :YKYType="YKYType" @show-video="type === 1 ? openVideo() : () => {}"></AMRemoteYTYK>
-
+  <AMRemoteYTYK @register="registerAMRemoteYTYK" :YTYKInfo="YTYKInfo" :node-info="nodeInfo" :YKYType="YKYType"></AMRemoteYTYK>
   <VerifyModal @register="registerVerifyModal" @verified="openAMRemoteYTYK" />
-
-  <BasicModal
-    title="核容视频"
-    :mask="false"
-    wrap-class-name="DefaultModal penetrable"
-    :width="600"
-    cancel-text="关闭"
-    :show-ok-btn="false"
-    @cancel="closeVideo"
-    @register="registerPlayerModal"
-  >
-    <XgPlayer :url="videoUrl" />
-  </BasicModal>
 </template>
 
 <style scoped>
@@ -198,23 +143,6 @@ function closeVideo() {
   justify-content: space-between;
   align-items: center;
   color: #fff;
-  font-size: 16px;
-  font-weight: 400;
-}
-
-.chart {
-  width: 100%;
-  flex-grow: 1;
-  display: flex;
-}
-
-.chartdiv {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 15px;
-  cursor: pointer;
 }
 </style>
 

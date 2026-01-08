@@ -2,7 +2,7 @@
 import type { TableColumnsType } from 'ant-design-vue'
 import type { DescItem } from '@/components/Description/index'
 import { computed, onMounted, ref } from 'vue'
-import { getEcamerafApplicationInfo, getEconfApplicationInfo, getEcuApplicationInfo, getEpolicyfApplicationInfo, getEuserApplicationInfo } from '@/api/sys/ApplicationInfo/ApplicationInfo'
+import { getEconfApplicationInfo, getEcuApplicationInfo, getEpolicyfApplicationInfo, getEuserApplicationInfo } from '@/api/sys/ApplicationInfo/ApplicationInfo'
 import { ErrorHandle } from '@/common/common'
 import { SjKey } from '@/components/Application/src/AlarmDistribution'
 import { Icon } from '@/components/Icon'
@@ -101,7 +101,7 @@ const columns1 = ref<TableColumnsType>([
 ])
 const systemStore = useSystemStore()
 
-const { IsUseEpolicy, IsUseVideo } = systemStore.serviceConfig
+const { IsUseEpolicy } = systemStore.serviceConfig
 const data1 = ref([
   {
     AppName: 'Web',
@@ -133,16 +133,6 @@ const data1 = ref([
     show: true,
   },
   {
-    AppName: '视频管理(ECameraManager_win)',
-    AppVersion: '获取失败',
-    AppBuildTime: '获取失败',
-    AppInfo: false,
-    Info: [],
-    WsConState: '无',
-    ServerConState: '连接失败',
-    show: IsUseVideo,
-  },
-  {
     AppName: '用户管理(EUserManager_win)',
     AppVersion: '获取失败',
     AppBuildTime: '获取失败',
@@ -169,9 +159,8 @@ const tableData = computed(() => data1.value.filter(item => item.show))
 onMounted(async () => {
   GetEcuApplicationInfo()// 1
   GetEconfApplicationInfo()// 2
-  GetEcameraApplicationInfo()// 3
-  GetEuserApplicationInfo()// 4
-  GetEpolicyApplicationInfo()// 5
+  GetEuserApplicationInfo()// 3
+  GetEpolicyApplicationInfo()// 4
 })
 const RecordTable = ref('') as any
 const rightClick = computed(() => (record) => {
@@ -234,31 +223,10 @@ async function GetEconfApplicationInfo() {
     data1.value[2].WsConState = SjKeysl.getECONFCONSTATE
   }, 100)
 }
-async function GetEcameraApplicationInfo() {
-  try {
-    const { result } = await getEcamerafApplicationInfo()
-    data1.value[3] = {
-      AppName: result.AppName,
-      AppVersion: result.AppVersion,
-      AppBuildTime: `${result.AppBuildData} ${result.AppBuildTime}`,
-      AppInfo: true,
-      Info: result,
-      WsConState: '无',
-      ServerConState: '连接成功',
-      show: IsUseVideo,
-    }
-  }
-  catch (err) {
-    ErrorHandle(err)
-    data1.value[3].ServerConState = '连接失败'
-    data1.value[3].AppVersion = '获取失败'
-    data1.value[3].AppBuildTime = '获取失败'
-  }
-}
 async function GetEuserApplicationInfo() {
   try {
     const { result } = await getEuserApplicationInfo()
-    data1.value[4] = {
+    data1.value[3] = {
       AppName: result.AppName,
       AppVersion: result.AppVersion,
       AppBuildTime: `${result.AppBuildData} ${result.AppBuildTime}`,
@@ -270,16 +238,18 @@ async function GetEuserApplicationInfo() {
     }
   }
   catch (err) {
-    data1.value[4].ServerConState = '连接失败'
-    data1.value[4].AppVersion = '获取失败'
-    data1.value[4].AppBuildTime = '获取失败'
+    data1.value[3].ServerConState = '连接失败'
+    data1.value[3].WsConState = '连接失败'
+    data1.value[3].AppVersion = '获取失败'
+    data1.value[3].AppBuildTime = '获取失败'
     ErrorHandle(err)
   }
+}
 }
 async function GetEpolicyApplicationInfo() {
   try {
     const { result } = await getEpolicyfApplicationInfo()
-    data1.value[5] = {
+    data1.value[4] = {
       AppName: result.AppName,
       AppVersion: result.AppVersion,
       AppBuildTime: `${result.AppBuildData} ${result.AppBuildTime}`,
@@ -291,9 +261,9 @@ async function GetEpolicyApplicationInfo() {
     }
   }
   catch (err) {
-    data1.value[5].ServerConState = '连接失败'
-    data1.value[5].AppVersion = '获取失败'
-    data1.value[5].AppBuildTime = '获取失败'
+    data1.value[4].ServerConState = '连接失败'
+    data1.value[4].AppVersion = '获取失败'
+    data1.value[4].AppBuildTime = '获取失败'
     ErrorHandle(err)
   }
 }

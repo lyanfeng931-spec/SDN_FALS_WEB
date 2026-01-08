@@ -28,18 +28,14 @@ import { DelMilliseconds, ErrorHandle, CUDeviceType1, HanlldeIP } from '@/common
 import { getDevice } from '@/api/sys/AmConfig/Amcfg'
 import dayjs, { Dayjs } from 'dayjs'
 import { Icon } from '@/components/Icon'
-import { useEcameraStore } from '@/store/modules/VideoCfgStore'
-import HistoryAlarmVideo from '@/components/Application/src/HistoryAlarmVideo.vue'
 import AMHisQuantityShieldInfos from '@/views/powercomweb/datacfg/AMconfig/components/AMHisQuantityShieldInfos.vue'
 import ComputeMethodInfoModal from '@/views/powercomweb/datacfg/AMconfig/components/ComputeMethodInfoModal.vue'
 import QuantityShieldInfosMoadl from '@/views/powercomweb/datacfg/AMconfig/components/QuantityShieldInfosMoadl.vue'
 import CUStateModal from '@/views/powercomweb/datacfg/AMconfig/components/CUStateModal.vue'
 import CancleShieldModal from '@/views/powercomweb/datacfg/AMconfig/components/CancleShieldModal.vue'
-import AMHistoryAlarmVideo from '@/views/powercomweb/datacfg/AMconfig/components/AMHistoryAlarmVideo.vue'
 import customParseFormat from 'dayjs/plugin/customParseFormat'
 import 'dayjs/locale/zh-cn'
 import { useWS } from '@/hooks/webscoket'
-import { getRelateQuantity } from '@/api/ecamera/ecamera'
 
 dayjs.extend(customParseFormat)
 
@@ -57,7 +53,6 @@ let DeviceAlarmEnable = {
   "true": '允许',
   "false": "禁止"
 }
-const cameraStore = useEcameraStore()
 const TreeMenuRouteStore = getTreeMenuRouteStore();
 //监听告警
 TreeMenuRouteStore.$onAction(({ name, args }) => {
@@ -218,10 +213,6 @@ SjKeysl.$onAction(({ name, args }) => {
         setTimeout(() => {
           openCancleShieldModal(true)
         }, 200)
-      } else if (cuIDmenukey[1] == 'GetHisvideo') {
-        setTimeout(() => {
-          openAMHistoryAlarmVideoModal(true)
-        }, 200)
       }
     }, 10);
   }
@@ -303,8 +294,6 @@ const CURunStateMap = {
 const ISGoNewPage = ref(false)
 let VideoQID = ref<string[]>([])
 const isTHres = ref(false)
-const lsgjSpInfo = ref('') as any;
-const showlsgjSp = ref(false) as any;
 const menulist = ref();
 const IsGjQr = ref(false); //是否可以告警确认
 const IsAllGjQr = ref(false)
@@ -348,9 +337,7 @@ const [registerMGetHisCUStateInfo, { openModal: openModalGetHisCUStateInfo }] = 
 const [registerMGetHisDeviceStateInfo, { openModal: openModalGetHisDeviceStateInfo }] = useModal();
 const [registerDeviceInfo, { openModal: openDeviceInfo }] = useModal();
 const [registerAckCommunicationStateMoadl, { openModal: openAckCommunicationStateMoadl }] = useModal();
-const [registerHistoryAlarmVideo, { openModal: openAlarmVideo }] = useModal();
 const [registerCancleShieldModal, { openModal: openCancleShieldModal }] = useModal();
-const [registerAMHistoryAlarmVideo, { openModal: openAMHistoryAlarmVideoModal }] = useModal();
 const data1 = ref<any>([]);
 const data2 = ref<any>([]);
 const data3 = ref<any>([]);
@@ -1469,17 +1456,9 @@ const rightClick = computed(() => (record) => {
       } else {
         ISGoNewPage.value = true;
       }
-      CountVideoQID()
       RecordClick.value = record;
       selectRow(record, 2);
       event.preventDefault();
-      if (VideoQID.value.includes(record.QuantityID)) {
-        lsgjSpInfo.value = record
-        showlsgjSp.value = false
-      } else {
-        lsgjSpInfo.value = ''
-        showlsgjSp.value = true
-      }
       if (record.QuantityType == "遥控" || record.QuantityType == "遥调") {
         showHisAlarm.value = true
       } else {
@@ -1824,7 +1803,6 @@ function transformQuantityData(quantityData) {
     CLEAR: '正常',
     UNKNOWN: '未知',
   };
-  CountVideoQID()
   const transformedData = [] as any;
   const quantityIDs = [] as any;
   for (let i = 0; i < quantityData.length; i++) {
@@ -2820,13 +2798,6 @@ function LoadReport(data, name) {
     IsShowReportModal.value = true
   }, 1500); // 延迟1秒执行移除操作
 }
-function lsgjSpclick() {
-  openAlarmVideo(true)
-}
-async function CountVideoQID() {
-  const { result } = await getRelateQuantity()
-  VideoQID.value = result.flatMap(item => item.CUQuantityRelationInfos).filter(item => item.AlarmSaveVideo).map(item => item.CUQuantityID)
-}
 function GoNewPage() {
   if (!RecordClick.value) return
   TreeMenuRouteStore.GetQuantityRelateTreeNodeInfo(localStorage.getItem('DataSetID'), RecordClick.value.QuantityID).then((res) => {
@@ -3003,9 +2974,6 @@ function updatePageSize(size: number, pagination: typeof pagination1.value) {
                   v-if="!(RecordClick.QuantityType == '遥控' || RecordClick.QuantityType == '遥调')"><template #icon>
                     <Icon icon="历史告警|svg" />
                   </template>历史屏蔽量</a-menu-item>
-                <a-menu-item key="7" @click="lsgjSpclick()" v-if="!showlsgjSp"><template #icon>
-                    <Icon icon="告警视频|svg" />
-                  </template>历史告警视频</a-menu-item>
                 <a-menu-item key="3" @click="HistoryCurve()" v-if="RecordClick.QuantityType === '遥测'"><template
                     #icon>
                     <Icon icon="历史曲线|svg" />
@@ -3080,7 +3048,6 @@ function updatePageSize(size: number, pagination: typeof pagination1.value) {
     :XiangxiInfo="XiangxiInfo"></DeviceInfosModal>
   <AckCommunicationStateMoadl @register="registerAckCommunicationStateMoadl" :AckCommStateInfo="AckCommStateInfo"
     @UpdateTableAckState="UpdateTableAckState"></AckCommunicationStateMoadl>
-  <HistoryAlarmVideo @register="registerHistoryAlarmVideo" :lsgjSpInfo="lsgjSpInfo"></HistoryAlarmVideo>
   <BasicModal title="下载报告" :canFullscreen="false" v-model:visible="IsShowReportModal" centered minHeight="300"
     :useWrapper="true">
     <div style="width:100%;height:100%;overflow:auto;display:flex;flex-direction: column">
@@ -3144,5 +3111,4 @@ function updatePageSize(size: number, pagination: typeof pagination1.value) {
   </BasicModal>
   <CUStateModal @register="registerCUStateModal" :CUqdState="CUqdState"></CUStateModal>
   <CancleShieldModal @register="registerCancleShieldModal" @Upadtedata3="Upadtedata3"></CancleShieldModal>
-  <AMHistoryAlarmVideo @register="registerAMHistoryAlarmVideo"></AMHistoryAlarmVideo>
 </template>

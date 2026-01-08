@@ -12,11 +12,9 @@ import { getTreeMenuRouteStore } from '@/store/modules/treeMenuRoute'
 import { AmcfgStore } from '@/store/modules/amconfigStore'
 import { SjKey } from '@/components/Application/src/AlarmDistribution'
 import Env from './Env.vue'
-import Camera from './Manage/Camera/Camera.vue'
 import { EpolicyStore } from '@/store/modules/EpolicycfgStore'
 import ATS from '@/views/powercomweb/monitorsystem/MonitoringComponents/ATS/Ats.vue'
 import { ErrorHandle, DelMilliseconds } from '@/common/common'
-import { useEcameraStore } from '@/store/modules/VideoCfgStore'
 import { cloneDeep } from 'es-toolkit'
 import dayjs, { Dayjs } from 'dayjs'
 import GetBlockQAInfoModal from '@/views/powercomweb/datacfg/AMconfig/components/GetBlockQAInfoModal.vue'
@@ -32,7 +30,6 @@ export default defineComponent({
     Battery,
     Air,
     Env,
-    Camera,
     ATS,
     GetBlockQAInfoModal,
   },
@@ -71,7 +68,6 @@ export default defineComponent({
     const router = useRouter()
     const amcfgStore = AmcfgStore()
     const quantitytimeinterval = ref(null) as any
-    const cameraStore = useEcameraStore()
     const TreeMenuRouteStore = getTreeMenuRouteStore()
     TreeMenuRouteStore.$onAction(({ name, args }) => {
       if (name == 'setReshQuantityInfosFormIDs') {
@@ -126,7 +122,6 @@ export default defineComponent({
         PageTimer = setTimeout(() => {
           getTreeIDInfo(router.currentRoute.value.path, router)
           SelectCurrentMenu()
-          CountVideoQID()
         }, 200)
       })
     })
@@ -153,15 +148,6 @@ export default defineComponent({
       }
       next()
     })
-    function CountVideoQID() {
-      VideoQID = []
-      let YZDRelateQuantitys = cameraStore.GetYZDRelateQuantitys
-      YZDRelateQuantitys.forEach((item) => {
-        item.CUQuantityRelationInfos.forEach((CUitem) => {
-          VideoQID.push(CUitem.CUQuantityID)
-        })
-      })
-    }
     //菜单颜色赋初值空
     function InitMenuColor(treeInfo) {
       if (!Array.isArray(treeInfo)) return
@@ -224,8 +210,6 @@ export default defineComponent({
     const showAir = ref(false)
     //环境采集
     const showEnv = ref(false)
-    //视频监控数据定义
-    const showCamera = ref() as any
     //ATS 数据定义
     const showATS = ref(false) as any
     //机房缩略图
@@ -379,7 +363,6 @@ export default defineComponent({
           showBattery.value = false
           showEnv.value = false
           showAir.value = false
-          showCamera.value = false
           showATS.value = false
           shwoPicture.value = false
           break
@@ -390,7 +373,6 @@ export default defineComponent({
           showMap.value = false
           showBattery.value = false
           showAir.value = false
-          showCamera.value = false
           showEnv.value = false
           showATS.value = false
           shwoPicture.value = false
@@ -403,7 +385,6 @@ export default defineComponent({
           showMap.value = false
           showBattery.value = false
           showAir.value = false
-          showCamera.value = false
           showEnv.value = false
           showATS.value = false
           break
@@ -414,7 +395,6 @@ export default defineComponent({
           showBattery.value = false
           showAir.value = false
           showEnv.value = false
-          showCamera.value = false
           showATS.value = false
           shwoPicture.value = false
           break
@@ -425,7 +405,6 @@ export default defineComponent({
           showmodel.value = false
           showAir.value = false
           showEnv.value = false
-          showCamera.value = false
           showATS.value = false
           shwoPicture.value = false
           break
@@ -436,7 +415,6 @@ export default defineComponent({
           showlist.value = false
           showMap.value = false
           showmodel.value = false
-          showCamera.value = false
           showATS.value = false
           shwoPicture.value = false
           break
@@ -447,24 +425,11 @@ export default defineComponent({
           showlist.value = false
           showMap.value = false
           showmodel.value = false
-          showCamera.value = false
-          showATS.value = false
-          shwoPicture.value = false
-          break
-        case 'OlineVideo':
-          showCamera.value = true
-          showEnv.value = false
-          showAir.value = false
-          showBattery.value = false
-          showlist.value = false
-          showMap.value = false
-          showmodel.value = false
           showATS.value = false
           shwoPicture.value = false
           break
         case 'ATS':
           showATS.value = true
-          showCamera.value = false
           showEnv.value = false
           showAir.value = false
           showBattery.value = false
@@ -483,7 +448,6 @@ export default defineComponent({
       showBattery.value = false
       showAir.value = false
       showEnv.value = false
-      showCamera.value = false
       showATS.value = false
       shwoPicture.value = false
     }
@@ -835,7 +799,6 @@ export default defineComponent({
       showBattery,
       nodetype,
       showAir,
-      showCamera,
       showATS,
       showEnv,
       CurrentNodeInfo,
@@ -872,7 +835,6 @@ export default defineComponent({
   <div v-if="showlist" style="height: 100%; width: 100%">
     <ListtypeModal :ListInfo="CurrentNodeInfo" />
   </div>
-  <Camera v-if="showCamera" :CameraInfo="CurrentNodeInfo" />
   <ATS v-if="showATS" :ATSInfo="CurrentNodeInfo" :QINFO="CurrentDataInfo" />
   <Room  v-if="shwoPicture" :nodeInfo="CurrentNodeInfo" :QINFO="CurrentDataInfo"/>
   <GetBlockQAInfoModal @register="registerMGetBlockQAInfo" :JKSJ_Data="JKSJ_Data" />

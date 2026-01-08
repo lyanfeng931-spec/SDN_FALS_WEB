@@ -12,7 +12,6 @@ import { DelMilliseconds, ErrorHandle } from '@/common/common'
 import DateChangeCompoent from '@/components/CustomCompoent/DateChangeCompoent.vue'
 import { BasicModal, useModal, useModalInner } from '@/components/Modal'
 import { AmcfgStore } from '@/store/modules/amconfigStore'
-import { useEcameraStore } from '@/store/modules/VideoCfgStore'
 import { key } from '@/utils/http/axios/index'
 
 import HisAlarmInfo from './HisAlarmInfo.vue'
@@ -68,7 +67,6 @@ export default defineComponent({
       CLEAR: '正常',
     }
     const amcfgStore = AmcfgStore()
-    const cameraStore = useEcameraStore()
     let VideoQID = [] as any
     const ISVideoClick = ref(false)
     const [registerHisAlarmInfo, { openModal: openHisAlarmInfo }] = useModal()
@@ -686,16 +684,6 @@ export default defineComponent({
         UpDateHisTableData()
       },
     )
-    // 统计和视频所关联的量ID
-    function CountVideoQID() {
-      VideoQID = []
-      let YZDRelateQuantitys = cameraStore.GetYZDRelateQuantitys
-      YZDRelateQuantitys.forEach((item) => {
-        item.CUQuantityRelationInfos.forEach((CUitem) => {
-          VideoQID.push(CUitem.CUQuantityID)
-        })
-      })
-    }
     const DateKey = ref(0)
     let Apitimer = null as any
     let RecordTableData = [] as any
@@ -827,24 +815,6 @@ export default defineComponent({
                   QuantityOldAlarmTime: DelMilliseconds(HisdataInfos[i].QuantityOldAlarmTime),
                   ISvideo: '无',
                 })
-              }
-              if (i == HisdataInfos.length - 1) {
-                cameraStore.getAlarmRecordList(list).then((res1) => {
-                  let result = res1?.result
-                  if (result.length > 0) {
-                    for (let m = 0; m < result.length; m++) {
-                      let HisTableDataItem = HisTableData.value.find(item => item.QuantityID === result[m].CUQuantityID)
-                      if (HisTableDataItem) {
-                        if (result[m].RecordVideoFileNames.length > 0) {
-                          HisTableDataItem.ISvideo = '有'
-                        }
-                      }
-                    }
-                  }
-                }).catch((err) => {
-                  ErrorHandle(err)
-                })
-                RecordTableData = HisTableData.value
               }
             }
           }).catch((err) => {

@@ -9,9 +9,6 @@ export function getEconfApplicationInfo() {
 export function getEuserApplicationInfo() {
   return defHttp.get({ url: '/euser/getApplicationInfo' })
 }
-export function getEcamerafApplicationInfo() {
-  return defHttp.get({ url: '/ecamera/getApplicationInfo' })
-}
 export function getEpolicyfApplicationInfo() {
   return defHttp.get({ url: '/epolicy/getApplicationInfo' })
 }

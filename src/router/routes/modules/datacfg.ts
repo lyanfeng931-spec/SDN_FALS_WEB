@@ -22,15 +22,6 @@ const dashboard: AppRouteModule = {
       },
     },
     {
-      path: 'videocfg',
-      name: 'videocfg',
-      component: () => import('@/views/powercomweb/datacfg/VideoCfg/index.vue'),
-      meta: {
-        icon: 'Video|svg',
-        title: '视频管理',
-      },
-    },
-    {
       path: 'epolicycfg',
       name: 'epolicycfg',
       component: () => import('@/views/powercomweb/datacfg/EpolicycfgInstances/index.vue'),

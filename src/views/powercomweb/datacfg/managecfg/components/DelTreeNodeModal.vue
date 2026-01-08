@@ -4,13 +4,11 @@ import { defineComponent, ref } from 'vue'
 import { ErrorHandle } from '@/common/common'
 import { BasicModal, useModalInner } from '@/components/Modal'
 import { getTreeMenuRouteStore } from '@/store/modules/treeMenuRoute'
-import { useEcameraStore } from '@/store/modules/VideoCfgStore'
 import { datacfgStore } from '@/views/powercomweb/datacfg/components/datacfg'
 
 export default defineComponent({
   components: { BasicModal },
   setup(props, context) {
-    const cameraStore = useEcameraStore()
     const TreeMenuRouteStore = getTreeMenuRouteStore()
     const loading = ref(true)
     const [register, { setModalProps, closeModal }] = useModalInner()
@@ -63,49 +61,6 @@ export default defineComponent({
         DataSetID: DataSetID.value,
         TreeNodeID: TreeNodeID.value,
       }
-      // 删除的时候也得 也先得判断是不是视频设备
-      // if(ZDY_Select == 'OlineVideo'){
-      //   let param ={
-      //     DeviceID:cameraStore.GetCameraDeviceID
-      //   }
-      //   cameraStore.delCameraDevice(param).then((res)=>{
-      //     message.success({content:"视频服务--删除设备成功",key:'1'})
-      //     cameraStore.UpdateLocalCameraDeviceInfos(cameraStore.GetCameraDeviceID,"Del");
-      //     context.emit('DelVideo')
-      //     TreeMenuRouteStore.DelTreeNode(GroupID.value, TreeNodeID.value).then(() => {
-      //       TreeMenuRouteStore.EditLocalMenageTreeInfo(treenodeinfo, 'Del', '');
-      //       closeModal();
-      //       context.emit('DelTNode')
-      //       message.success({content:"节点删除成功",key:'1'})
-      //     }).catch((err) => {
-      //       ErrorHandle(err)
-      //     });
-      //   }).catch((err)=>{
-      //     ErrorHandle(err)
-      //   })
-      // }else{
-      //   TreeMenuRouteStore.DelTreeNode(GroupID.value, TreeNodeID.value)
-      //     .then(() => {
-      //       TreeMenuRouteStore.EditLocalMenageTreeInfo(treenodeinfo, 'Del', '');
-      //       closeModal();
-      //       context.emit('DelTNode')
-      //       message.success({content:"节点删除成功",key:'1'})
-      //     })
-      //     .catch((err) => {
-      //       ErrorHandle(err)
-      //       //console.log(err);
-      //   });
-      // }
-      TreeMenuRouteStore.DelTreeNode(DataSetID.value, TreeNodeID.value)
-        .then(() => {
-          TreeMenuRouteStore.EditLocalMenageTreeInfo(treenodeinfo, 'Del', '')
-          closeModal()
-          context.emit('DelTNode')
-          message.success({ content: '节点删除成功', key: '1' })
-        })
-        .catch((err) => {
-          ErrorHandle(err)
-        })
     }
     let ZDY_Select = ''
     function PDnodeType(TreeNode) {
