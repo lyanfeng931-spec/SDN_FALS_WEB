@@ -36,7 +36,7 @@ const dashboardRoute2 = { // 配置管理树的初始路由
   redirect: '/monitorsystem/N0000S',
   meta: {
     orderNo: 1,
-    title: '监控数据',
+    title: '地图管理',
     icon: 'Site|svg',
   },
   children: [] as any,

@@ -204,7 +204,6 @@ export const useUserStore = defineStore('appUser', {
       }
       localStorage.setItem('Rendern', '0')
       localStorage.setItem('MangeTreeNodeID', '')
-      localStorage.setItem('EpolicyTreeNode', '')
       localStorage.setItem('TreeNodeID', '')
       // this.setToken(undefined);
       const UserStore = UsersInfoStore()

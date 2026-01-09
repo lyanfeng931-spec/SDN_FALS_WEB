@@ -50,7 +50,6 @@
           UpdateMenuListByCuname()
         }
       });
-      const ISelect = ref(true)//true显示采集管理量列表 false显示策略管理量列表
       const loading = ref(true);
       const [register, { setModalProps, closeModal }] = useModalInner();
       const dataRelationalQFilter = ref('') as any;
@@ -96,80 +95,6 @@
         }
         selectedRowELKeysRelationalQ.value = RowKeys;
       };
-      const EpolicyRightTable = ref([]) as any;//未关联
-      const RecordAllEpolicyData = ref([]) as any;
-      const selectedERowKeysACQ = ref([]) as any;//选中的量ID
-      const rowSelectionERACQ = computed(() => {
-        return {
-          columnWidth: 40,
-          selectedRowKeys: selectedERowKeysACQ,
-          onChange: (RowKeys) => {
-            selectedERowKeysACQ.value = RowKeys;
-          },
-        };
-      });
-      function customRowERACQ(record) {
-        return {
-          onClick: () => {
-            selectRowERACQ(record, 1);
-          },
-          onContextmenu: (event) => {
-            selectRowERACQ(record, 2);
-            event.preventDefault();
-          },
-        };
-      }
-      const selectRowERACQ = (record, e) => {
-        const RowKeys = [...selectedERowKeysACQ.value];
-        if (e == 1) {
-          if (RowKeys.indexOf(record.key) >= 0) {
-            RowKeys.splice(RowKeys.indexOf(record.key), 1);
-          } else {
-            RowKeys.push(record.key);
-          }
-        } else if (e == 2) {
-          if (RowKeys.indexOf(record.key) >= 0) {
-          } else {
-            RowKeys.push(record.key);
-          }
-        }
-        selectedERowKeysACQ.value = RowKeys;
-      };
-
-      let Record_Epolic = null as any;
-      function EpolicyonSelect(selectedKeys, info){
-        if (info.node.type === 'template') return
-        pagination2.value.current = 1
-        pagination2.value.pageSize = 20
-        ISelect.value = false
-        Record_Epolic = info.node
-        currentAMTreetype.value = 'CU';
-        EpolicyselectedKeys.value = [Record_Epolic.key] 
-        selectedKeysAMT.value = []
-        IScancle = false
-        if (!selectedKeys.length) return
-        ACQdataupdate(); 
-      }
-      function FIllEpolicyRightTable(node){
-        if(!Record_Epolic) return
-        if(node.key == 'rootEpolicy') return
-        RecordAllEpolicyData.value = []
-        selectedERowKeysACQ.value = []
-        const allRelationalQRowKeys = RecordAlldataRelationalQ.value.map((item) => item.QuantityID);//先把左侧已经关联过的量ID统计出来
-        epolicyStore.GetQuantityInfosByInsID(node.key).then((res)=>{
-          let result = res.result;
-          for(let i=0;i<result.length;i++){
-            if (!allRelationalQRowKeys.includes(result[i].QuantityID)){
-              result[i].key = result[i].QuantityID
-              RecordAllEpolicyData.value.push(
-                result[i]
-              )
-            }
-          }
-        }).catch((err)=>{
-          ErrorHandle(err)
-        })
-      }
      //配置管理数据定义
       const pagination1 = ref({
         current: 1,
@@ -225,14 +150,6 @@
         (data)=>{
           dataRelationalQ.value = data
           FilterTableData(1)
-        },
-        {deep:true}
-      )
-      watch(
-        ()=>RecordAllEpolicyData.value,
-        (data)=>{
-          EpolicyRightTable.value = data
-          FilterTableData(2)
         },
         {deep:true}
       )
@@ -311,9 +228,7 @@
           dataFilter1.value = ''
           dataFilter2.value = null
         }
-        if (currentAMTreetype.value == 'CU') {
-          await FIllEpolicyRightTable(Record_Epolic)
-        } else if (currentAMTreetype.value == 'Device') {
+        if (currentAMTreetype.value == 'Device') {
           await FillTableACQ()
         }
         FilterTableData(1)//因为筛选条件清空 左侧xi-uyao复原
@@ -408,7 +323,6 @@
                 }))
           })
         })
-        EpolicyTreeData.value[0].children = result
       }
 
       async function handleShow(visible: boolean) {
@@ -425,7 +339,6 @@
           pagination2.value.current = 1
           pagination2.value.pageSize = 20
           
-          ISelect.value = true;
           loading.value = true;
           setModalProps({ loading: true, confirmLoading: true });
           currentAMTreetype.value = '';
@@ -446,18 +359,6 @@
           userID.value = datacfgInstance.getUserID;
           treenodeID.value = datacfgInstance.getTreeNodeID;
           loading.value = false;
-          //策略管理数据
-          //EpolicyexpandedKeys.value = ['rootEpolicy']
-          EpolicyselectedKeys.value = []
-          EpolicyTreeData.value[0].children = []
-          await getPolicyTree()
-          // epolicyStore.GetInsInfos()//获取实例信息
-          EpolicyRightTable.value = []
-          RecordAllEpolicyData.value = []
-          selectedERowKeysACQ.value = []
-
-          SelectTreeNode()
-          setModalProps({ loading: false, confirmLoading: false });
         }
       }
       //根据已关联的量的第一个一个选中树节点
@@ -469,7 +370,6 @@
         //selectedKeysAMT.value = [RecordAlldataRelationalQ.value[0].DeviceID];
         
         selectedKeysAMT.value = [...new Set(RecordAlldataRelationalQ.value.map((item)=>item.DeviceID))]
-        ISelect.value = true
         IScancle = false
         Record_Node = RecordAlldataRelationalQ.value[0]
         ACQdataupdate(); 
@@ -642,18 +542,16 @@
       function onSelect(selectedKeys, info) {
         pagination2.value.current = 1
         pagination2.value.pageSize = 20
-        ISelect.value = true
         currentAMTreetype.value = 'Device';
         Record_Node = info.node;
         selectedKeysAMT.value = [Record_Node.key]
-        EpolicyselectedKeys.value = []
         IScancle = false
         if (!selectedKeys.length) return
         ACQdataupdate();
         
       }
       function relevance() {
-        const count = selectedRowKeysACQ.value.length + selectedERowKeysACQ.value.length;
+        const count = selectedRowKeysACQ.value.length;
         if(count == 0){
           message.info({content: '关联失败，请先选择你要关联的量'});
           return
@@ -667,11 +565,6 @@
             let dataRelationalQbackup = JSON.parse(JSON.stringify(RecordAlldataRelationalQ.value));//左侧所有已关联的量
             RecorddataACQ.value.forEach((item) => {
               if (selectedRowKeysACQ.value.includes(item.key)) {
-                dataRelationalQbackup.push(item);
-              }
-            });
-            RecordAllEpolicyData.value.forEach((item) => {
-              if (selectedERowKeysACQ.value.includes(item.key)) {
                 dataRelationalQbackup.push(item);
               }
             });
@@ -696,16 +589,12 @@
               message.destroy();
               if (res.code == 200) {
                 message.success('关联成功')
-                RecorddataACQ.value = RecorddataACQ.value.filter(
-                  (item) => !selectedRowKeysACQ.value.includes(item.key),
-                );
-                RecordAllEpolicyData.value = RecordAllEpolicyData.value.filter(
-                  (item) => !selectedERowKeysACQ.value.includes(item.key),
-                );
-                
-                selectedRowKeysACQ.value = [];
-                selectedERowKeysACQ.value = []
-                context.emit('UPdateRelateInfo')
+              RecorddataACQ.value = RecorddataACQ.value.filter(
+                (item) => !selectedRowKeysACQ.value.includes(item.key),
+              );
+              
+              selectedRowKeysACQ.value = [];
+              context.emit('UPdateRelateInfo')
               } else {
                 message.error(res.message)
               }
@@ -754,36 +643,18 @@
         selectedRowKeysACQ.value = RowKeys;
       };
       const selectALLACQ = () => {
-        if(ISelect.value){
-          const allRowKeys = dataACQ.value.map((item) => item.key);
-          selectedRowKeysACQ.value = allRowKeys;
-        }else{
-          const allRowKeys = EpolicyRightTable.value.map((item) => item.key);
-          selectedERowKeysACQ.value= allRowKeys
-
-        }
+        const allRowKeys = dataACQ.value.map((item) => item.key);
+        selectedRowKeysACQ.value = allRowKeys;
       };
       const selectINVERTACQ = () => {
-        if(ISelect.value){
-          const allRowKeys = dataACQ.value.map((item) => item.key);
-          const unselectedRowKeys = allRowKeys.filter(
-            (key) => !selectedRowKeysACQ.value.includes(key),
-          );
-          selectedRowKeysACQ.value = unselectedRowKeys;
-        }else{
-          const allRowKeys = EpolicyRightTable.value.map((item) => item.key);
-          const unselectedRowKeys = allRowKeys.filter(
-            (key) => !selectedERowKeysACQ.value.includes(key),
-          );
-          selectedERowKeysACQ.value = unselectedRowKeys;
-        } 
+        const allRowKeys = dataACQ.value.map((item) => item.key);
+        const unselectedRowKeys = allRowKeys.filter(
+          (key) => !selectedRowKeysACQ.value.includes(key),
+        );
+        selectedRowKeysACQ.value = unselectedRowKeys;
       };
       const selectNONEACQ = () => {
-        if(ISelect.value){
-          selectedRowKeysACQ.value = [];
-        }else{
-          selectedERowKeysACQ.value = []
-        }
+        selectedRowKeysACQ.value = [];
       };
 
       function tjclick() {
@@ -976,24 +847,13 @@
         }else{
           pagination2.value.current  = 1
           pagination2.value.pageSize = 20
-          if(ISelect.value){
-            if(dataFilter2.value){
-              dataACQ.value = RecorddataACQ.value.filter((item)=>item.QuantityLocationDescription.indexOf(dataFilter.value) !== -1)
-              .filter((item)=>item.QuantityName.indexOf(dataFilter1.value) !== -1)
-              .filter((item)=>item.QuantityTypeString.indexOf(dataFilter2.value) !== -1)
-            }else{//下拉框清除
-              dataACQ.value = RecorddataACQ.value.filter((item)=>item.QuantityLocationDescription.indexOf(dataFilter.value) !== -1)
-              .filter((item)=>item.QuantityName.indexOf(dataFilter1.value) !== -1)
-            }
-          }else{
-            if(dataFilter2.value){
-              EpolicyRightTable.value = RecordAllEpolicyData.value.filter((item)=>item.QuantityLocationDescription.indexOf(dataFilter.value) !== -1)
-              .filter((item)=>item.QuantityName.indexOf(dataFilter1.value) !== -1)
-              .filter((item)=>item.QuantityTypeString.indexOf(dataFilter2.value) !== -1)
-            }else{//下拉框清除
-              EpolicyRightTable.value = RecordAllEpolicyData.value.filter((item)=>item.QuantityLocationDescription.indexOf(dataFilter.value) !== -1)
-              .filter((item)=>item.QuantityName.indexOf(dataFilter1.value) !== -1)
-            }
+          if(dataFilter2.value){
+            dataACQ.value = RecorddataACQ.value.filter((item)=>item.QuantityLocationDescription.indexOf(dataFilter.value) !== -1)
+            .filter((item)=>item.QuantityName.indexOf(dataFilter1.value) !== -1)
+            .filter((item)=>item.QuantityTypeString.indexOf(dataFilter2.value) !== -1)
+          }else{//下拉框清除
+            dataACQ.value = RecorddataACQ.value.filter((item)=>item.QuantityLocationDescription.indexOf(dataFilter.value) !== -1)
+            .filter((item)=>item.QuantityName.indexOf(dataFilter1.value) !== -1)
           }
         }
       }
@@ -1027,17 +887,8 @@
         selectNONEACQ,
         RecordAlldataRelationalQ,
         RecorddataACQ,
-        EpolicyTreeData,
-        EpolicyexpandedKeys,
-        EpolicyselectedKeys,
-        EpolicyonSelect,
-        ISelect,
-        EpolicyRightTable,
-        RecordAllEpolicyData,
         rowSelectionELRelationalQ,
         customRowELRelationalQ,
-        rowSelectionERACQ,
-        customRowERACQ,
         pagination1,
         handleChange1,
         pagination2,
@@ -1047,8 +898,7 @@
         dataRelationalQFilter2,
         dataFilter,
         dataFilter1,
-        dataFilter2,
-        
+        dataFilter2,        
       };
     },
   });
@@ -1116,21 +966,6 @@
             </template>
           </a-directory-tree>
         </div> 
-        <div style="width:100%;height:50%">
-          <a-directory-tree
-            :tree-data="EpolicyTreeData"
-            :show-icon="false"
-            v-model:expandedKeys="EpolicyexpandedKeys"
-            v-model:selectedKeys="EpolicyselectedKeys"
-            @select="EpolicyonSelect"
-            
-            style="height:324px; overflow: auto; margin-bottom: 16px"
-          >
-            <template #title="{ data }">
-              <div style="flex-grow: 1">{{ data.title }}</div>
-            </template>
-          </a-directory-tree>
-        </div> 
         
       </div>
       <div class="lhx_RelationalQuantitydiv3 DefaultTable" style="display:flex;flex-direction: column">
@@ -1153,7 +988,7 @@
             <a-select-option value="遥信">遥信</a-select-option>
           </a-select>
         </div>
-        <div v-show="ISelect">
+        <div>
           <a-table
             :columns="columnsACQ"
             :data-source="dataACQ"
@@ -1166,20 +1001,6 @@
             @change="handleChange2"
           >
           </a-table>
-        </div>
-        <div v-show="!ISelect">
-          <a-table
-          :columns="columnsACQ"
-          :data-source="EpolicyRightTable"
-          :scroll="{ y: 580}"
-          :pagination="pagination2"
-          @change="handleChange2"
-          size="small"
-          bordered
-          :row-selection="rowSelectionERACQ"
-          :customRow="customRowERACQ"
-        >
-        </a-table>
         </div> 
       </div>
     </template>

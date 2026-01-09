@@ -7,7 +7,7 @@ import { getToken } from '@/utils/auth'
 
 const defaultConfig = {
   modelurlDes: '3d机房路径',
-  modelurl: 'http://10.10.25.251:9100/project/eagle3d/',
+  modelurl: 'http://10.10.25.122:9100/project/eagle3d/',
   AMsocketUrlDes: '采集管理ws',
   AMsocketUrl: '/ecu/ws',
   ECONF_socketUrlDes: '配置管理ws',
